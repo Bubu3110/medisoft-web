@@ -1,0 +1,231 @@
+/* ============================================================
+   LOGIN (cliente / empresa)
+   Tarjeta centrada + logo redondo con zoom
+   ============================================================ */
+
+.login-page {
+  background: var(--color-bg, #f5fbfa);
+  min-height: calc(100vh - 72px); /* deja lugar para el header */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 72px 16px 40px;
+}
+
+/* Tarjeta principal */
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 32px 32px 28px;
+  box-shadow: 0 24px 60px rgba(15, 118, 110, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Logo centrado con halo y zoom */
+.login-logo-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 999px;
+  background: radial-gradient(circle at top, #e6f6f3, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.login-logo {
+  width: 120px;
+  height: 120px;
+  border-radius: 999px;
+  object-fit: cover;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  animation: loginZoomIn 0.7s ease-out forwards;
+}
+
+@keyframes loginZoomIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Títulos */
+.login-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: #0b615e;
+  text-align: center;
+}
+
+.login-subtitle {
+  margin: 0 0 20px;
+  font-size: 0.98rem;
+  color: #355a57;
+  text-align: center;
+}
+
+/* Formulario */
+.login-form {
+  width: 100%;
+}
+
+/* Etiquetas y campos */
+.login-label {
+  display: block;
+  text-align: left;
+  font-size: 0.9rem;
+  color: #355a57;
+  margin-bottom: 6px;
+}
+
+.login-input {
+  width: 100%;
+  margin-top: 4px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid #cde7e4;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-input:focus {
+  border-color: #008f7a;
+  box-shadow: 0 0 0 1px rgba(0, 143, 122, 0.2);
+}
+
+/* Mensajes de error / éxito */
+.login-error {
+  margin-top: 4px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: #c62828;
+}
+
+.login-success {
+  margin-top: 4px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: #1b7f5f;
+}
+
+/* Fila "¿Olvidaste tu contraseña?" */
+.login-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.login-forgot-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.9rem;
+  color: #008f7a;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Botón principal */
+.login-button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 999px;
+  border: none;
+  background-color: #008f7a;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.login-button:hover {
+  background-color: #006955;
+  transform: translateY(-1px);
+}
+
+/* Texto de registro debajo */
+.login-register {
+  margin-top: 18px;
+  font-size: 0.95rem;
+  color: #355a57;
+  text-align: center;
+}
+
+.login-register-link {
+  background: none;
+  border: none;
+  padding: 0 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #008f7a;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.login-register-link:hover {
+  text-decoration: underline;
+}
+
+/* Botón secundario estilo link (para volver al login desde forgot) */
+.login-secondary-link {
+  margin-top: 16px;
+  background: none;
+  border: none;
+  color: #008f7a;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.login-secondary-link:hover {
+  opacity: 0.85;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 26px 22px 22px;
+  }
+
+  .login-logo-circle {
+    width: 120px;
+    height: 120px;
+  }
+
+  .login-logo {
+    width: 100px;
+    height: 100px;
+  }
+}
+/* Lista de reglas de contraseña fuerte */
+.password-rules {
+  width: 100%;
+  margin: 0 0 16px;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: #355a57;
+  text-align: left;
+}
+
+.password-rules li {
+  margin-bottom: 2px;
+}
+/* Aviso de seguridad para cambio obligatorio */
+.login-warning {
+  margin: 8px 0 10px;
+  font-size: 0.9rem;
+  color: #b45f06;
+  text-align: center;
+}

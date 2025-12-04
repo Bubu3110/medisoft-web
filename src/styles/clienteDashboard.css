@@ -1,0 +1,223 @@
+/* src/styles/clienteDashboard.css */
+
+/* Fondo general */
+.cliente-dashboard-page {
+  min-height: calc(100vh - 80px); /* resto del header */
+  background: #f5fcfb;
+  padding: 40px 0 60px;
+}
+
+/* Sección superior: texto + resumen */
+.cliente-dashboard-hero {
+  max-width: 1120px;
+  margin: 0 auto 40px;
+  padding: 32px 40px;
+  background: #ffffff;
+  border-radius: 32px;
+  box-shadow: 0 32px 80px rgba(0, 118, 106, 0.08);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+/* Columna izquierda */
+.cliente-dashboard-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Logo redondo tipo app */
+.cliente-dashboard-logo-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%, #ffffff, #e3f7f5);
+  box-shadow: 0 18px 40px rgba(0, 118, 106, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.cliente-dashboard-logo {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Títulos */
+.cliente-dashboard-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #005f5a;
+  margin: 0;
+}
+
+.cliente-dashboard-subtitle {
+  margin: 4px 0 0;
+  color: #304148;
+  line-height: 1.6;
+  font-size: 0.98rem;
+}
+
+/* Lista de puntos */
+.cliente-dashboard-highlights {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: #304148;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Columna derecha: tarjeta de resumen */
+.cliente-dashboard-right {
+  display: flex;
+  justify-content: center;
+}
+
+.cliente-dashboard-summary-card {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 24px;
+  padding: 20px 22px;
+  background: linear-gradient(135deg, #f5fcfb, #e3f7f5);
+  box-shadow: inset 0 0 0 1px rgba(0, 118, 106, 0.08);
+}
+
+.cliente-dashboard-summary-card h2 {
+  font-size: 1.1rem;
+  margin: 0 0 12px;
+  color: #005f5a;
+}
+
+/* KPIs */
+.cliente-dashboard-kpis {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cliente-dashboard-kpi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.kpi-label {
+  font-size: 0.85rem;
+  color: #304148;
+}
+
+.kpi-value {
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.kpi-warning {
+  background: #fff4d6;
+  color: #9b6a00;
+}
+
+.kpi-danger {
+  background: #ffe0e0;
+  color: #a60000;
+}
+
+.cliente-dashboard-summary-text {
+  font-size: 0.8rem;
+  color: #5b6b72;
+  margin: 0;
+}
+
+/* Sección de acciones */
+.cliente-dashboard-actions {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.cliente-dashboard-actions-title {
+  font-size: 1.3rem;
+  color: #005f5a;
+  margin: 0 0 16px;
+}
+
+/* Grid de tarjetas */
+.cliente-dashboard-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Tarjetas-botón */
+.cliente-dashboard-action-card {
+  border: none;
+  text-align: left;
+  padding: 18px 18px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  font-family: inherit;
+}
+
+/* Variantes por módulo */
+.cliente-dashboard-action-card.facturas {
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 118, 106, 0.08);
+}
+
+.cliente-dashboard-action-card.pagos {
+  background: #f6fbff;
+  box-shadow: 0 12px 30px rgba(0, 118, 173, 0.12);
+}
+
+.cliente-dashboard-action-card.incidentes {
+  background: #fffaf4;
+  box-shadow: 0 12px 30px rgba(222, 140, 62, 0.12);
+}
+
+.cliente-dashboard-action-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: #005f5a;
+}
+
+.cliente-dashboard-action-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #42525a;
+  line-height: 1.5;
+}
+
+/* Hover */
+.cliente-dashboard-action-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(0, 118, 106, 0.18);
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .cliente-dashboard-hero {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+  }
+
+  .cliente-dashboard-logo-circle {
+    margin: 0 auto 12px;
+  }
+}
+
+@media (max-width: 780px) {
+  .cliente-dashboard-actions-grid {
+    grid-template-columns: 1fr;
+  }
+}

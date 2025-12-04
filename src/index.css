@@ -1,0 +1,278 @@
+/* ============================================================
+   PALETA DE COLORES MEDISOFT
+   Uso los mismos colores que en la app móvil.
+   ============================================================ */
+:root {
+  /* Color principal: verde agua del logo */
+  --md-primary: #0BA89B;
+  --md-on-primary: #FFFFFF;
+
+  /* Superficies claras (cards, fondo de secciones) */
+  --md-surface: #FFFFFF;
+  --md-on-surface: #1B1B1B;
+
+  /* Variante de superficie (fondos suaves tipo panel) */
+  --md-surface-variant: #E7F3F2;
+  --md-on-surface-variant: #355A57;
+
+  /* Fondo general de la página */
+  --md-background: #F5F5F5;
+
+  /* Colores de estado (errores y semáforos) */
+  --md-error: #B00020;
+  --md-on-error: #FFFFFF;
+  --status-green: #4CAF50;
+  --status-red: #F44336;
+  --status-yellow: #FFC107;
+}
+
+/* ============================================================
+   CONTENEDOR GENERAL (#root y página)
+   ============================================================ */
+
+#root {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+  background-color: var(--md-background);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contenedor principal de la página */
+.ms-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   HEADER PRINCIPAL DE LA WEB MEDISOFT
+   Uso las mismas clases que en App.jsx: ms-header, ms-nav, etc.
+   ============================================================ */
+
+/* Contenedor del header */
+.ms-header {
+  background-color: var(--md-primary); /* verde del logo */
+  color: var(--md-on-primary);         /* texto claro */
+  padding: 0.75rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; /* queda fijo arriba */
+  top: 0;
+  z-index: 999;
+}
+
+/* Logo + texto de marca */
+.ms-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Círculo de fondo del logo (como en la app) */
+.ms-logo-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background-color: var(--md-surface); /* blanco */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Imagen del logo. Más adelante ajusto si quiero más grande/chico. */
+.ms-logo-img {
+  width: 40px;
+  height: 40px;
+}
+
+/* Título "Medisoft" */
+.ms-brand-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0;
+  color: var(--md-on-primary);
+  text-align: left;
+}
+
+/* Slogan debajo del título */
+.ms-brand-sub {
+  font-size: 0.8rem;
+  margin: 0;
+  color: var(--md-on-primary);
+  opacity: 0.9;
+  text-align: left;
+}
+
+/* ============================================================
+   MENÚ DEL HEADER – TEXTO BLANCO
+   Uso ms-nav y ms-nav-link como en tu App.jsx
+   ============================================================ */
+
+.ms-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.ms-nav-link {
+  color: var(--md-on-primary);   /* blanco */
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.ms-nav-link:hover {
+  /* Cuando paso el mouse, aclaro un poco el blanco. */
+  color: #e0fffa;
+}
+
+/* Botón "Ingresar" del header */
+.ms-btn-outline {
+  padding: 0.5rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--md-on-primary);
+  background-color: transparent;
+  color: var(--md-on-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ms-btn-outline:hover {
+  background-color: var(--md-on-primary);
+  color: var(--md-primary);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.ms-footer {
+  margin-top: auto;
+  padding: 1rem 3rem;
+  font-size: 0.8rem;
+  background-color: var(--md-surface);
+  border-top: 1px solid var(--md-surface-variant);
+  color: var(--md-on-surface-variant);
+}
+
+/* ============================================================
+   COSAS QUE TRAÍA VITE (LOGO, CARD, ETC.)
+   Las dejo por si las usás en pruebas.
+   ============================================================ */
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+  background: var(--md-surface);
+  border-radius: 1rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* ============================================================
+   RESPONSIVE – AJUSTES EN PANTALLAS CHICAS
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .ms-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .ms-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .ms-footer {
+    padding: 1rem 1.5rem;
+  }
+}
+/* ============================================================
+   OVERRIDES FINALES PARA EL HEADER
+   Acá fuerzo los estilos por si hay reglas anteriores que pisan.
+   ============================================================ */
+
+/* Fuerzo el color de fondo del header con el verde de la app */
+.ms-header {
+  background-color: var(--md-primary) !important;
+  color: var(--md-on-primary) !important;
+}
+
+/* Fuerzo los links del menú en blanco siempre */
+.ms-nav-link,
+.ms-nav-link:visited {
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Color cuando paso el mouse por encima del menú */
+.ms-nav-link:hover {
+  color: #e0fffa !important;
+}
+
+/* Botón "Ingresar" con borde y texto blanco sí o sí */
+.ms-btn-outline {
+  border: 1px solid #ffffff !important;
+  color: #ffffff !important;
+  background-color: transparent;
+}
+
+.ms-btn-outline:hover {
+  background-color: #ffffff !important;
+  color: var(--md-primary) !important;
+}
+/* ============================================================
+   FORZAR COLOR BLANCO EN TODOS LOS LINKS DEL HEADER
+   ============================================================ */
+
+/* Cualquier enlace dentro del header se pinta de blanco sí o sí */
+.ms-header a,
+.ms-header a:visited {
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Cuando paso el mouse por encima del link del header */
+.ms-header a:hover {
+  color: #e0fffa !important;
+}

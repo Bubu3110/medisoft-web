@@ -1,0 +1,575 @@
+/* ============================================================
+   PALETA DE COLORES MEDISOFT (la que me pasaste)
+   ============================================================ */
+:root {
+  --color-primary: #008f7a;
+  --color-primary-dark: #006955;
+  --color-primary-soft: #e6f6f3;
+
+  --color-bg: #f5fbfa;
+  --color-card-bg: #ffffff;
+  --color-text-main: #0d3b35;
+  --color-text-muted: #64748b;
+
+  --shadow-soft: 0 18px 45px rgba(15, 118, 110, 0.16);
+}
+
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+}
+
+/* Root React */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Imágenes */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============================================================
+   CONTENEDOR GENERAL
+   ============================================================ */
+.ms-main {
+  padding-top: 80px; /* para que no tape el header */
+}
+
+.ms-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.ms-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.ms-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.75rem 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo + texto */
+.ms-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ms-logo-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Imagen del logo REDONDA y recortada */
+.ms-logo-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Texto marca */
+.ms-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.ms-brand-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0;
+  color: #ffffff;
+}
+
+.ms-brand-sub {
+  font-size: 0.8rem;
+  margin: 0;
+  color: #e6fffb;
+}
+
+/* Menú */
+.ms-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.ms-nav-link {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ms-nav-link:hover {
+  color: #e0fffa;
+}
+
+/* ============================================================
+   BOTONES DEL HEADER (Ingresar y Registrarme)
+   ============================================================ */
+
+.ms-btn-header {
+  padding: 0.45rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid #ffffff;
+  background-color: transparent;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ms-btn-header:hover {
+  background-color: #ffffff;
+  color: var(--color-primary);
+}
+
+/* NUEVO: botón Registrarme */
+.ms-btn-header-outline {
+  padding: 0.45rem 1.4rem;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: var(--color-primary);
+  border: 1px solid #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ms-btn-header-outline:hover {
+  background-color: var(--color-primary-soft);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.ms-hero-section {
+  background: var(--color-bg);
+  padding: 4rem 0 3rem;
+}
+
+.ms-hero {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ms-hero-left {
+  flex: 1;
+}
+
+.ms-hero-title {
+  font-size: 2.6rem;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+
+.ms-hero-highlight {
+  color: var(--color-primary);
+}
+
+.ms-hero-text {
+  margin: 0 0 1.5rem;
+  color: var(--color-text-muted);
+  max-width: 540px;
+}
+
+.ms-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.6rem;
+}
+
+.ms-chip {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Botones del hero */
+.ms-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.ms-btn-primary,
+.ms-btn-outline {
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.ms-btn-primary {
+  border: none;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-soft);
+}
+
+.ms-btn-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.ms-btn-outline {
+  border: 1px solid var(--color-primary);
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.ms-btn-outline:hover {
+  background-color: var(--color-primary-soft);
+}
+
+/* ============================================================
+   TARJETA HERO DERECHA
+   ============================================================ */
+.ms-hero-card {
+  flex: 0 0 360px;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-dark),
+    var(--color-primary)
+  );
+  color: #ffffff;
+  border-radius: 28px;
+  padding: 1.8rem 1.8rem 1.6rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.ms-card-title {
+  margin: 0 0 1.4rem;
+  font-size: 1.2rem;
+}
+
+.ms-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  margin-bottom: 0.6rem;
+}
+
+.ms-tag {
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+}
+
+/* ============================================================
+   SECCIONES
+   ============================================================ */
+.ms-section {
+  padding: 4rem 0;
+}
+
+.ms-section-title {
+  font-size: 2rem;
+  margin: 0 0 0.6rem;
+}
+
+.ms-section-intro {
+  color: var(--color-text-muted);
+  max-width: 720px;
+  margin: 0 0 2rem;
+}
+
+.ms-two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.ms-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.75rem;
+  margin-top: 1.5rem;
+}
+
+.ms-card {
+  background: var(--color-card-bg);
+  border-radius: 20px;
+  padding: 1.6rem 1.8rem;
+  box-shadow: 0 14px 35px rgba(15, 118, 110, 0.08);
+}
+
+/* ============================================================
+   CONTACTO
+   ============================================================ */
+.ms-section-contact {
+  background: var(--color-primary-soft);
+}
+
+.ms-contact-email {
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.ms-footer {
+  padding: 1.4rem 24px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .ms-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .ms-nav {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .ms-hero {
+    flex-direction: column;
+  }
+
+  .ms-hero-card {
+    width: 100%;
+  }
+
+  .ms-two-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   REGISTRO DE CLIENTES – PANTALLA PROFESIONAL
+   ============================================================ */
+
+.ms-register-main {
+  background-color: var(--color-primary-soft);
+  min-height: calc(100vh - 64px);
+}
+
+.ms-register-section {
+  padding: 4rem 0 4.5rem;
+}
+
+.ms-register-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+/* Columna izquierda (bienvenida) */
+.ms-register-hero {
+  color: var(--color-text-main);
+}
+
+.ms-register-hero-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.ms-register-logo-circle {
+  width: 66px;
+  height: 66px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  box-shadow: 0 18px 40px rgba(15, 118, 110, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ms-register-logo-img {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ms-register-title {
+  margin: 0;
+  font-size: 2.1rem;
+}
+
+.ms-register-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.ms-register-text {
+  margin: 1rem 0 1.25rem;
+  color: var(--color-text-muted);
+  max-width: 540px;
+  line-height: 1.6;
+}
+
+.ms-register-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--color-text-main);
+  font-size: 0.95rem;
+}
+
+.ms-register-bullets li + li {
+  margin-top: 0.35rem;
+}
+
+/* Columna derecha (card del formulario) */
+.ms-register-card {
+  max-width: 460px;
+  margin-left: auto;
+}
+
+.ms-register-card-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.ms-register-card-text {
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* Formulario */
+.ms-register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ms-form-group {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ms-form-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-main);
+}
+
+.ms-input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.9rem;
+  background-color: #ffffff;
+}
+
+.ms-input::placeholder {
+  color: #94a3b8;
+}
+
+.ms-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px rgba(0, 143, 122, 0.15);
+}
+
+.ms-input-error {
+  border-color: #e11d48;
+  box-shadow: 0 0 0 1px rgba(225, 29, 72, 0.1);
+}
+
+.ms-error-text {
+  font-size: 0.8rem;
+  color: #e11d48;
+}
+
+.ms-form-group-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ms-form-group-inline label {
+  font-weight: 400;
+}
+
+/* Mensaje general */
+.ms-register-message {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-text-main);
+}
+
+/* Botón registro */
+.ms-btn-full {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .ms-register-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-register-card {
+    margin: 2rem 0 0;
+  }
+
+  .ms-register-main {
+    min-height: auto;
+  }
+}
