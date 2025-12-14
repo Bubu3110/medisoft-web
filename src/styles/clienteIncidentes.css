@@ -1,0 +1,415 @@
+/* ===========================================================
+   ARCHIVO: clienteIncidentes.css
+   -----------------------------------------------------------
+   Estilos para la página de incidentes del cliente.
+   
+   Autor: Micaela Bugueyro
+   =========================================================== */
+
+/* ===========================================================
+   PÁGINA PRINCIPAL
+   =========================================================== */
+.cliente-incidentes-page {
+  min-height: calc(100vh - 80px);
+  background: #f5fbfa;
+  padding: 30px 24px 60px;
+}
+
+/* ===========================================================
+   HEADER DE LA PÁGINA
+   =========================================================== */
+.cliente-incidentes-header {
+  max-width: 1120px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cliente-incidentes-title-wrap {
+  flex: 1;
+  min-width: 200px;
+}
+
+.cliente-incidentes-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #005f5a;
+  margin: 0 0 6px;
+}
+
+.cliente-incidentes-subtitle {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.btn-nuevo {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #008f7a, #006955);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-nuevo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 143, 122, 0.3);
+}
+
+/* ===========================================================
+   CONTENIDO
+   =========================================================== */
+.cliente-incidentes-content {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Estado de carga */
+.cliente-incidentes-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: #64748b;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 118, 106, 0.08);
+}
+
+/* Error */
+.cliente-incidentes-error {
+  text-align: center;
+  padding: 40px 20px;
+  background: #fff5f5;
+  border-radius: 16px;
+  border: 1px solid #ffcdd2;
+}
+
+.cliente-incidentes-error p {
+  color: #c62828;
+  margin: 0 0 16px;
+}
+
+/* Lista vacía */
+.cliente-incidentes-empty {
+  text-align: center;
+  padding: 60px 20px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 118, 106, 0.08);
+}
+
+.cliente-incidentes-empty p {
+  font-size: 1.1rem;
+  color: #64748b;
+  margin: 0 0 20px;
+}
+
+.btn-nuevo-empty {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  background: #008f7a;
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-nuevo-empty:hover {
+  background: #006955;
+}
+
+/* ===========================================================
+   LISTA DE INCIDENTES
+   =========================================================== */
+.cliente-incidentes-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+/* ===========================================================
+   CARD DE INCIDENTE
+   =========================================================== */
+.incidente-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0, 118, 106, 0.08);
+  transition: all 0.2s ease;
+}
+
+.incidente-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 118, 106, 0.12);
+}
+
+.incidente-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.incidente-id {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.incidente-estado {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.estado-abierto {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.estado-progreso {
+  background: #fff8e1;
+  color: #f57f17;
+}
+
+.estado-cerrado {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.estado-default {
+  background: #f5f5f5;
+  color: #757575;
+}
+
+.incidente-asunto {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #334155;
+  margin: 0 0 8px;
+}
+
+.incidente-descripcion {
+  font-size: 0.9rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.incidente-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #e6f6f3;
+}
+
+.incidente-prioridad {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.prioridad-alta {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.prioridad-media {
+  background: #fff8e1;
+  color: #f57f17;
+}
+
+.prioridad-baja {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.incidente-fecha {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* ===========================================================
+   MODAL
+   =========================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: #ffffff;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e6f6f3;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #005f5a;
+}
+
+.modal-close {
+  background: #f5f5f5;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  background: #e0e0e0;
+}
+
+.modal-form {
+  padding: 24px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cde7e4;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #008f7a;
+  box-shadow: 0 0 0 2px rgba(0, 143, 122, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.btn-cancelar {
+  padding: 12px 24px;
+  border: 1px solid #cde7e4;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #64748b;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-cancelar:hover {
+  background: #f5f5f5;
+}
+
+.btn-enviar {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #008f7a, #006955);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-enviar:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 143, 122, 0.3);
+}
+
+.btn-enviar:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+@media (max-width: 768px) {
+  .cliente-incidentes-header {
+    flex-direction: column;
+  }
+
+  .btn-nuevo {
+    width: 100%;
+  }
+
+  .cliente-incidentes-lista {
+    grid-template-columns: 1fr;
+  }
+}

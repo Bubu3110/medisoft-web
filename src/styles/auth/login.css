@@ -1,6 +1,8 @@
 /* ============================================================
    LOGIN (cliente / empresa)
    Tarjeta centrada + logo redondo con zoom
+   
+   Autor: Micaela Bugueyro
    ============================================================ */
 
 .login-page {
@@ -97,11 +99,47 @@
   font-size: 0.95rem;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
 }
 
 .login-input:focus {
   border-color: #008f7a;
   box-shadow: 0 0 0 1px rgba(0, 143, 122, 0.2);
+}
+
+/* =============================================================
+   CAMPO CONTRASEÑA CON BOTÓN VER/OCULTAR
+   ============================================================= */
+.login-password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.login-password-wrapper .login-input {
+  width: 100%;
+  padding-right: 50px;
+  margin-bottom: 14px;
+}
+
+.login-password-toggle {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-70%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.3rem;
+  padding: 4px;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+  line-height: 1;
+}
+
+.login-password-toggle:hover {
+  opacity: 1;
 }
 
 /* Mensajes de error / éxito */
@@ -209,6 +247,7 @@
     height: 100px;
   }
 }
+
 /* Lista de reglas de contraseña fuerte */
 .password-rules {
   width: 100%;
@@ -222,6 +261,7 @@
 .password-rules li {
   margin-bottom: 2px;
 }
+
 /* Aviso de seguridad para cambio obligatorio */
 .login-warning {
   margin: 8px 0 10px;

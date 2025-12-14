@@ -1,6 +1,29 @@
-/* ============================================================
-   PALETA DE COLORES MEDISOFT (la que me pasaste)
-   ============================================================ */
+/* ===========================================================
+   ESTILOS GLOBALES - MEDISOFT WEB
+   -----------------------------------------------------------
+   Este archivo contiene todos los estilos base y componentes
+   reutilizables de la plataforma web de Medisoft.
+   
+   Secciones:
+    - Variables de colores
+    - Reset básico
+    - Header y navegación
+    - Hero de la landing
+    - Secciones y tarjetas
+    - Modalidades (SaaS / Licencia)
+    - Contacto y footer
+    - Registro de clientes
+    - Componentes reutilizables (inputs, botones, etc.)
+    - Responsive
+   
+   Autor: Micaela Bugueyro
+   =========================================================== */
+
+/* =============================================================
+   PALETA DE COLORES MEDISOFT
+   Defino las variables que uso en toda la web para mantener
+   consistencia visual.
+   ============================================================= */
 :root {
   --color-primary: #008f7a;
   --color-primary-dark: #006955;
@@ -14,7 +37,11 @@
   --shadow-soft: 0 18px 45px rgba(15, 118, 110, 0.16);
 }
 
-/* Reset básico */
+/* =============================================================
+   RESET BÁSICO
+   Normalizo algunos estilos para que se vea igual en todos
+   los navegadores.
+   ============================================================= */
 *,
 *::before,
 *::after {
@@ -31,23 +58,23 @@ body {
   color: var(--color-text-main);
 }
 
-/* Root React */
+/* Contenedor root de React */
 #root {
   width: 100%;
   min-height: 100vh;
 }
 
-/* Imágenes */
+/* Imágenes responsivas por defecto */
 img {
   max-width: 100%;
   display: block;
 }
 
-/* ============================================================
+/* =============================================================
    CONTENEDOR GENERAL
-   ============================================================ */
+   ============================================================= */
 .ms-main {
-  padding-top: 80px; /* para que no tape el header */
+  padding-top: 80px; /* Espacio para el header sticky */
 }
 
 .ms-container {
@@ -56,9 +83,10 @@ img {
   padding: 0 24px;
 }
 
-/* ============================================================
+/* =============================================================
    HEADER
-   ============================================================ */
+   Barra de navegación principal, sticky en el top
+   ============================================================= */
 .ms-header {
   position: sticky;
   top: 0;
@@ -76,7 +104,9 @@ img {
   justify-content: space-between;
 }
 
-/* Logo + texto */
+/* -------------------------------------------------------------
+   Logo + texto de marca
+   ------------------------------------------------------------- */
 .ms-logo-wrap {
   display: flex;
   align-items: center;
@@ -93,7 +123,7 @@ img {
   justify-content: center;
 }
 
-/* Imagen del logo REDONDA y recortada */
+/* Imagen del logo redonda y recortada */
 .ms-logo-img {
   width: 44px;
   height: 44px;
@@ -101,7 +131,7 @@ img {
   object-fit: cover;
 }
 
-/* Texto marca */
+/* Texto de la marca */
 .ms-logo-text {
   display: flex;
   flex-direction: column;
@@ -120,7 +150,9 @@ img {
   color: #e6fffb;
 }
 
-/* Menú */
+/* -------------------------------------------------------------
+   Menú de navegación
+   ------------------------------------------------------------- */
 .ms-nav {
   display: flex;
   align-items: center;
@@ -141,10 +173,12 @@ img {
   color: #e0fffa;
 }
 
-/* ============================================================
-   BOTONES DEL HEADER (Ingresar y Registrarme)
-   ============================================================ */
+/* =============================================================
+   BOTONES DEL HEADER
+   Ingresar y Registrarme
+   ============================================================= */
 
+/* Botón Ingresar (borde blanco) */
 .ms-btn-header {
   padding: 0.45rem 1.4rem;
   border-radius: 999px;
@@ -160,7 +194,7 @@ img {
   color: var(--color-primary);
 }
 
-/* NUEVO: botón Registrarme */
+/* Botón Registrarme (fondo blanco) */
 .ms-btn-header-outline {
   padding: 0.45rem 1.4rem;
   border-radius: 999px;
@@ -175,9 +209,76 @@ img {
   background-color: var(--color-primary-soft);
 }
 
-/* ============================================================
-   HERO
-   ============================================================ */
+/* =============================================================
+   DROPDOWN / SUBMENÚ EN HEADER
+   Para el menú de Modalidades que despliega SaaS y Licencia
+   ============================================================= */
+.ms-nav-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.ms-nav-link-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ms-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  padding: 8px 0;
+  min-width: 160px;
+  z-index: 200;
+  margin-top: 8px;
+}
+
+/* Flechita del dropdown */
+.ms-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid #ffffff;
+}
+
+.ms-dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 0.95rem;
+  color: var(--color-text-main);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ms-dropdown-item:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.ms-dropdown-item:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.ms-dropdown-item:last-child {
+  border-radius: 0 0 8px 8px;
+}
+
+/* =============================================================
+   HERO - Sección principal de la landing
+   ============================================================= */
 .ms-hero-section {
   background: var(--color-bg);
   padding: 4rem 0 3rem;
@@ -190,6 +291,7 @@ img {
   justify-content: space-between;
 }
 
+/* Columna izquierda del hero */
 .ms-hero-left {
   flex: 1;
 }
@@ -210,6 +312,7 @@ img {
   max-width: 540px;
 }
 
+/* Chips/tags del hero */
 .ms-hero-chips {
   display: flex;
   flex-wrap: wrap;
@@ -263,9 +366,10 @@ img {
   background-color: var(--color-primary-soft);
 }
 
-/* ============================================================
+/* =============================================================
    TARJETA HERO DERECHA
-   ============================================================ */
+   Card con resumen/stats que aparece en la landing
+   ============================================================= */
 .ms-hero-card {
   flex: 0 0 360px;
   background: linear-gradient(
@@ -302,9 +406,16 @@ img {
   padding: 0.35rem 0.8rem;
 }
 
-/* ============================================================
-   SECCIONES
-   ============================================================ */
+.ms-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* =============================================================
+   SECCIONES GENERALES
+   ============================================================= */
 .ms-section {
   padding: 4rem 0;
 }
@@ -320,6 +431,7 @@ img {
   margin: 0 0 2rem;
 }
 
+/* Grid de 2 columnas */
 .ms-two-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -327,6 +439,7 @@ img {
   margin-top: 1.5rem;
 }
 
+/* Grid de 4 columnas (auto-ajustable) */
 .ms-grid-4 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -334,6 +447,9 @@ img {
   margin-top: 1.5rem;
 }
 
+/* =============================================================
+   TARJETAS (Cards)
+   ============================================================= */
 .ms-card {
   background: var(--color-card-bg);
   border-radius: 20px;
@@ -341,9 +457,95 @@ img {
   box-shadow: 0 14px 35px rgba(15, 118, 110, 0.08);
 }
 
-/* ============================================================
+.ms-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+  color: var(--color-primary-dark);
+}
+
+.ms-card p {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.ms-card ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--color-text-muted);
+}
+
+.ms-card ul li {
+  margin-bottom: 0.4rem;
+}
+
+/* =============================================================
+   MODALIDADES - Tarjetas SaaS y Licencia
+   ============================================================= */
+.ms-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin-top: 1.5rem;
+}
+
+.ms-card-modalidad {
+  padding: 32px;
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ms-card-modalidad:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(15, 118, 110, 0.15);
+}
+
+.ms-card-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.ms-card-modalidad h3 {
+  font-size: 1.4rem;
+  color: var(--color-primary-dark);
+  margin-bottom: 12px;
+}
+
+.ms-card-descripcion {
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.ms-card-items {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.ms-card-items li {
+  padding: 10px 0;
+  color: var(--color-text-main);
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.95rem;
+}
+
+.ms-card-items li:last-child {
+  border-bottom: none;
+}
+
+.ms-card-ideal {
+  background: var(--color-primary-soft);
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  color: var(--color-primary-dark);
+  line-height: 1.5;
+}
+
+/* =============================================================
    CONTACTO
-   ============================================================ */
+   ============================================================= */
 .ms-section-contact {
   background: var(--color-primary-soft);
 }
@@ -351,11 +553,12 @@ img {
 .ms-contact-email {
   margin-top: 0.8rem;
   font-weight: 600;
+  color: var(--color-primary);
 }
 
-/* ============================================================
+/* =============================================================
    FOOTER
-   ============================================================ */
+   ============================================================= */
 .ms-footer {
   padding: 1.4rem 24px;
   text-align: center;
@@ -363,37 +566,11 @@ img {
   color: var(--color-text-muted);
 }
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media (max-width: 900px) {
-  .ms-header-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-  }
-
-  .ms-nav {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-  }
-
-  .ms-hero {
-    flex-direction: column;
-  }
-
-  .ms-hero-card {
-    width: 100%;
-  }
-
-  .ms-two-columns {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ============================================================
-   REGISTRO DE CLIENTES – PANTALLA PROFESIONAL
-   ============================================================ */
+/* =============================================================
+   REGISTRO DE CLIENTES
+   Pantalla profesional para que nuevas obras sociales/prepagas
+   se registren en el sistema.
+   ============================================================= */
 
 .ms-register-main {
   background-color: var(--color-primary-soft);
@@ -411,7 +588,9 @@ img {
   align-items: flex-start;
 }
 
-/* Columna izquierda (bienvenida) */
+/* -------------------------------------------------------------
+   Columna izquierda: Bienvenida
+   ------------------------------------------------------------- */
 .ms-register-hero {
   color: var(--color-text-main);
 }
@@ -471,7 +650,9 @@ img {
   margin-top: 0.35rem;
 }
 
-/* Columna derecha (card del formulario) */
+/* -------------------------------------------------------------
+   Columna derecha: Card del formulario
+   ------------------------------------------------------------- */
 .ms-register-card {
   max-width: 460px;
   margin-left: auto;
@@ -488,7 +669,10 @@ img {
   color: var(--color-text-muted);
 }
 
-/* Formulario */
+/* =============================================================
+   FORMULARIOS
+   Estilos para inputs, labels y botones de formularios
+   ============================================================= */
 .ms-register-form {
   display: flex;
   flex-direction: column;
@@ -508,6 +692,7 @@ img {
   color: var(--color-text-main);
 }
 
+/* Input genérico */
 .ms-input {
   width: 100%;
   padding: 0.6rem 0.8rem;
@@ -527,6 +712,7 @@ img {
   box-shadow: 0 0 0 1px rgba(0, 143, 122, 0.15);
 }
 
+/* Input con error */
 .ms-input-error {
   border-color: #e11d48;
   box-shadow: 0 0 0 1px rgba(225, 29, 72, 0.1);
@@ -537,6 +723,7 @@ img {
   color: #e11d48;
 }
 
+/* Grupo inline (checkbox + label) */
 .ms-form-group-inline {
   flex-direction: row;
   align-items: center;
@@ -547,20 +734,84 @@ img {
   font-weight: 400;
 }
 
-/* Mensaje general */
+/* Mensaje general del formulario */
 .ms-register-message {
   margin: 0.5rem 0 0.75rem;
   font-size: 0.85rem;
   color: var(--color-text-main);
 }
 
-/* Botón registro */
+/* Botón ancho completo */
 .ms-btn-full {
   width: 100%;
 }
 
-/* Responsive */
+/* =============================================================
+   CAMPO CONTRASEÑA CON BOTÓN VER/OCULTAR
+   Lo uso en registro y login para que el usuario pueda
+   ver lo que escribe si quiere.
+   ============================================================= */
+.ms-password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.ms-password-wrapper .ms-input {
+  width: 100%;
+  padding-right: 50px;
+}
+
+.ms-password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.3rem;
+  padding: 4px;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+  line-height: 1;
+}
+
+.ms-password-toggle:hover {
+  opacity: 1;
+}
+
+/* =============================================================
+   RESPONSIVE
+   Adapto el layout para pantallas más chicas
+   ============================================================= */
+
+/* Tablets y pantallas medianas */
 @media (max-width: 900px) {
+  .ms-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .ms-nav {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .ms-hero {
+    flex-direction: column;
+  }
+
+  .ms-hero-card {
+    width: 100%;
+  }
+
+  .ms-two-columns {
+    grid-template-columns: 1fr;
+  }
+
   .ms-register-layout {
     grid-template-columns: 1fr;
   }
@@ -571,5 +822,12 @@ img {
 
   .ms-register-main {
     min-height: auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .ms-grid-2 {
+    grid-template-columns: 1fr;
   }
 }

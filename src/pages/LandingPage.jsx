@@ -1,8 +1,63 @@
 // src/pages/LandingPage.jsx
-import React from "react";
+// ---------------------------------------------------------------------------
+// LandingPage de Medisoft - Enfocada en VENDER el software
+// Software de gestión para OBRAS SOCIALES y PREPAGAS
+// 
+// Autor: Micaela Bugueyro
+// ---------------------------------------------------------------------------
+
+import React, { useState, useEffect } from "react";
 import Header from "../components/Header";
+import "../styles/landing.css";
 
 export default function LandingPage() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Imágenes del carrusel con mensajes de venta
+  const slides = [
+    {
+      image: "/img/carousel/img1.png",
+      title: "Controla toda tu operación",
+      subtitle: "Dashboard con métricas en tiempo real para tomar mejores decisiones"
+    },
+    {
+      image: "/img/carousel/img2.png",
+      title: "App móvil para tus afiliados",
+      subtitle: "Tus afiliados acceden a su información desde cualquier lugar"
+    },
+    {
+      image: "/img/carousel/img3.png",
+      title: "Tecnología de última generación",
+      subtitle: "Infraestructura segura y escalable para tu crecimiento"
+    },
+    {
+      image: "/img/carousel/img4.png",
+      title: "Modelo SaaS flexible",
+      subtitle: "Sin instalaciones, siempre actualizado, pago mensual"
+    },
+    {
+      image: "/img/carousel/img5.png",
+      title: "Soporte técnico dedicado",
+      subtitle: "Equipo local que te acompaña en cada paso"
+    }
+  ];
+
+  // Auto-play del carrusel
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
     if (el) {
@@ -14,270 +69,353 @@ export default function LandingPage() {
     <>
       <Header />
 
-      <main className="ms-main">
-        {/* HERO / INICIO */}
-        <section id="inicio" className="ms-hero-section">
-          <div className="ms-container ms-hero">
-            <div className="ms-hero-left">
-              <h1 className="ms-hero-title">
-                Plataforma integral para{" "}
-                <span className="ms-hero-highlight">
-                  prepagas y obras sociales
-                </span>
-                .
-              </h1>
-
-              <p className="ms-hero-text">
-                Medisoft unifica en una sola solución la web administrativa, la
-                aplicación móvil de afiliados y el software de gestión interna.
-                Está pensada para clínicas, prepagas y obras sociales que
-                necesitan modernizar su operación sin perder el control de los
-                datos y de los procesos internos.
-              </p>
-
-              {/* Chips de funcionalidades */}
-              <div className="ms-hero-chips">
-                <span className="ms-chip">Facturación y pagos</span>
-                <span className="ms-chip">Gestión de incidentes</span>
-                <span className="ms-chip">Portal de afiliados 24/7</span>
-                <span className="ms-chip">Soporte técnico y auditoría</span>
+      <main className="landing-main">
+        {/* ------------------------------------------------------------------
+            HERO CON CARRUSEL
+           ------------------------------------------------------------------ */}
+        <section id="inicio" className="hero-carousel-section">
+          <div className="carousel-container">
+            {slides.map((slide, index) => (
+              <div
+                key={index}
+                className={`carousel-slide ${index === currentSlide ? 'active' : ''}`}
+              >
+                <img src={slide.image} alt={slide.title} className="carousel-image" />
+                <div className="carousel-overlay">
+                  <div className="carousel-text">
+                    <h1>{slide.title}</h1>
+                    <p>{slide.subtitle}</p>
+                  </div>
+                </div>
               </div>
+            ))}
 
-              {/* Botones del hero */}
-              <div className="ms-hero-buttons">
+            {/* Controles */}
+            <button className="carousel-btn prev" onClick={prevSlide} aria-label="Anterior">
+              ❮
+            </button>
+            <button className="carousel-btn next" onClick={nextSlide} aria-label="Siguiente">
+              ❯
+            </button>
+
+            {/* Indicadores */}
+            <div className="carousel-dots">
+              {slides.map((_, index) => (
                 <button
-                  className="ms-btn-primary"
-                  onClick={() => scrollToSection("contacto")}
-                >
-                  Quiero una demostración
-                </button>
-
-                <button
-                  className="ms-btn-outline"
-                  onClick={() => scrollToSection("planes")}
-                >
-                  Ver planes
-                </button>
-              </div>
-            </div>
-
-            {/* Resumen en tiempo real */}
-            <aside className="ms-hero-card">
-              <h2 className="ms-card-title">
-                Resumen operativo en tiempo real
-              </h2>
-
-              <div className="ms-stat">
-                <span>Afiliados activos</span>
-                <strong>+3200</strong>
-              </div>
-              <div className="ms-stat">
-                <span>Facturas emitidas / mes</span>
-                <strong>+12500</strong>
-              </div>
-              <div className="ms-stat">
-                <span>Incidentes resueltos</span>
-                <strong>98%</strong>
-              </div>
-
-              <div className="ms-hero-tags">
-                <span className="ms-tag">Panel administrador</span>
-                <span className="ms-tag">Portal del cliente</span>
-                <span className="ms-tag">Aplicación Android</span>
-                <span className="ms-tag">Gestión de pagos</span>
-                <span className="ms-tag">Roles y permisos</span>
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        {/* QUIÉNES SOMOS */}
-        <section id="quienes-somos" className="ms-section">
-          <div className="ms-container">
-            <h2 className="ms-section-title">Quiénes somos</h2>
-            <p className="ms-section-intro">
-              Medisoft es una solución local pensada para obras sociales,
-              prepagas y clínicas que necesitan un sistema moderno, adaptable a
-              la realidad del mercado argentino. Combinamos desarrollo de
-              software con conocimiento del sector salud.
-            </p>
-
-            <div className="ms-two-columns">
-              <div className="ms-card">
-                <h3>¿Qué problema resuelvo?</h3>
-                <ul>
-                  <li>
-                    Información dispersa en planillas y sistemas antiguos.
-                  </li>
-                  <li>Demoras en la facturación y conciliación de pagos.</li>
-                  <li>Dificultad para seguir reclamos e incidentes.</li>
-                  <li>
-                    Poca visibilidad sobre la situación de los afiliados.
-                  </li>
-                </ul>
-              </div>
-
-              <div className="ms-card">
-                <h3>¿Qué ofrezco?</h3>
-                <ul>
-                  <li>Web administrativa + app móvil de afiliados.</li>
-                  <li>
-                    Software de gestión para administrar facturas, pagos,
-                    incidentes y usuarios.
-                  </li>
-                  <li>
-                    Soporte en español y acompañamiento en la implementación.
-                  </li>
-                  <li>
-                    Modelo flexible: SaaS por suscripción o licencia sin
-                    entrega de código fuente.
-                  </li>
-                </ul>
-              </div>
+                  key={index}
+                  className={`dot ${index === currentSlide ? 'active' : ''}`}
+                  onClick={() => setCurrentSlide(index)}
+                  aria-label={`Ir a slide ${index + 1}`}
+                />
+              ))}
             </div>
           </div>
-        </section>
 
-        {/* SOLUCIONES */}
-        <section id="soluciones" className="ms-section">
-          <div className="ms-container">
-            <h2 className="ms-section-title">¿Qué resuelvo con Medisoft?</h2>
-            <p className="ms-section-intro">
-              Centralizo facturación, pagos, incidentes y soporte para obras
-              sociales, prepagas y clínicas, usando la misma API que ya tenés
-              en la aplicación móvil.
-            </p>
-
-            <div className="ms-grid-4">
-              <div className="ms-card">
-                <h3>Portal de afiliados</h3>
-                <p>
-                  El afiliado puede ver facturas, pagos e incidentes desde la
-                  app móvil o la web, sin llamar al centro de atención.
-                </p>
-              </div>
-              <div className="ms-card">
-                <h3>Módulo administrativo</h3>
-                <p>
-                  Panel de gestión de empresas, planes, usuarios, facturas,
-                  pagos e incidentes, usando el backend que definiste en la
-                  tesis.
-                </p>
-              </div>
-              <div className="ms-card">
-                <h3>Pagos y conciliación</h3>
-                <p>
-                  Registro de pagos con QR, transferencia u otros medios y
-                  luego conciliación con el área contable.
-                </p>
-              </div>
-              <div className="ms-card">
-                <h3>Modelo SaaS o licencia</h3>
-                <p>
-                  La clínica puede alquilar Medisoft como servicio (SaaS) o
-                  contratarlo por licencia, siempre sin entrega de código
-                  fuente.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* PLANES */}
-        <section id="planes" className="ms-section">
-          <div className="ms-container">
-            <h2 className="ms-section-title">
-              Planes según cantidad de afiliados
+          {/* CTA debajo del carrusel */}
+          <div className="hero-cta">
+            <h2>
+              Software de gestión para{" "}
+              <span className="highlight">prepagas y obras sociales</span>
             </h2>
-            <p className="ms-section-intro">
-              Ajustá el valor del servicio según la cantidad de afiliados que
-              tenga la obra social, prepaga o clínica. Los números exactos los
-              vas a definir en base a la tesis y la base de datos.
+            <p>
+              Administra afiliados, autorizaciones, prestadores y facturación 
+              desde una única plataforma con app móvil incluida.
+            </p>
+            <div className="hero-buttons">
+              <button className="btn-primary" onClick={() => scrollToSection("contacto")}>
+                Solicitar demostración
+              </button>
+              <button className="btn-secondary" onClick={() => scrollToSection("soluciones")}>
+                Ver funcionalidades
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------------------
+            ¿QUÉ RESUELVE MEDISOFT?
+           ------------------------------------------------------------------ */}
+        <section id="soluciones" className="section section-gray">
+          <div className="container">
+            <h2 className="section-title">¿Qué podés resolver con Medisoft?</h2>
+            <p className="section-subtitle">
+              Todo lo que tu prepaga u obra social necesita para operar de manera eficiente
             </p>
 
-            <div className="ms-grid-4">
-              <div className="ms-card">
-                <h3>Plan Inicial</h3>
-                <p>Ideal para instituciones chicas que están empezando.</p>
-                <ul>
-                  <li>Hasta 500 afiliados.</li>
-                  <li>Web administrativa + app móvil.</li>
-                  <li>Soporte por correo.</li>
-                </ul>
-              </div>
-
-              <div className="ms-card">
-                <h3>Plan Intermedio</h3>
-                <p>Para prepagas y obras sociales en crecimiento.</p>
-                <ul>
-                  <li>Hasta 5000 afiliados.</li>
-                  <li>Informes mensuales de facturación y pagos.</li>
-                  <li>Soporte por correo y WhatsApp.</li>
-                </ul>
-              </div>
-
-              <div className="ms-card">
-                <h3>Plan Avanzado</h3>
-                <p>Para instituciones con alto volumen de afiliados.</p>
-                <ul>
-                  <li>Más de 5000 afiliados.</li>
-                  <li>Parámetros personalizados y auditorías.</li>
-                  <li>Soporte prioritario.</li>
-                </ul>
-              </div>
-
-              <div className="ms-card">
-                <h3>Plan a medida</h3>
+            <div className="features-grid">
+              <div className="feature-card">
+                <div className="feature-icon">👥</div>
+                <h3>Gestión de Afiliados</h3>
                 <p>
-                  Si la institución necesita algo fuera de estos rangos, se arma
-                  una propuesta específica según la tesis y la infraestructura.
+                  Administra tu padrón completo: altas, bajas, modificaciones, 
+                  grupo familiar, categorías y estados.
+                </p>
+              </div>
+
+              <div className="feature-card">
+                <div className="feature-icon">✅</div>
+                <h3>Autorizaciones Médicas</h3>
+                <p>
+                  Gestiona solicitudes de prácticas, estudios y medicamentos 
+                  con flujo de aprobación configurable.
+                </p>
+              </div>
+
+              <div className="feature-card">
+                <div className="feature-icon">🏥</div>
+                <h3>Red de Prestadores</h3>
+                <p>
+                  Controla tu cartilla, convenios, aranceles y liquidaciones 
+                  de manera centralizada.
+                </p>
+              </div>
+
+              <div className="feature-card">
+                <div className="feature-icon">💰</div>
+                <h3>Facturación y Cobranzas</h3>
+                <p>
+                  Genera facturas automáticas, controla pagos, gestiona 
+                  deuda y emite comprobantes electrónicos.
+                </p>
+              </div>
+
+              <div className="feature-card">
+                <div className="feature-icon">📊</div>
+                <h3>Reportes y Estadísticas</h3>
+                <p>
+                  Dashboards en tiempo real, informes para Superintendencia 
+                  y análisis de siniestralidad.
+                </p>
+              </div>
+
+              <div className="feature-card">
+                <div className="feature-icon">📱</div>
+                <h3>App para Afiliados</h3>
+                <p>
+                  Tus afiliados consultan credencial, autorizaciones y 
+                  cartilla desde su celular.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* CONTACTO */}
-        <section id="contacto" className="ms-section ms-section-contact">
-          <div className="ms-container">
-            <h2 className="ms-section-title">Contacto</h2>
-            <p className="ms-section-intro">
-              Si deseas recibir una demostración, una propuesta comercial o más
-              información sobre cómo implementar Medisoft en tu institución,
-              podés comunicarte por estos medios:
-            </p>
+        {/* ------------------------------------------------------------------
+            ¿POR QUÉ ELEGIR MEDISOFT?
+           ------------------------------------------------------------------ */}
+        <section id="quienes-somos" className="section">
+          <div className="container">
+            <h2 className="section-title">¿Por qué elegir Medisoft?</h2>
 
-            <div className="ms-two-columns">
-              <div className="ms-card">
-                <h3>Correo electrónico</h3>
-                <p>
-                  Enviame un correo y coordinamos una reunión virtual para
-                  mostrarte el sistema funcionando.
-                </p>
-                <p className="ms-contact-email">medisoft@gmail.com</p>
+            <div className="benefits-grid">
+              <div className="benefit-card">
+                <div className="benefit-icon">🇦🇷</div>
+                <h4>Desarrollado en Argentina</h4>
+                <p>Pensado para la normativa y realidad del mercado local</p>
               </div>
 
-              <div className="ms-card">
-                <h3>Chatbot de soporte</h3>
-                <p>
-                  También podés iniciar una consulta desde el chatbot de
-                  Medisoft. Es ideal para soporte rápido y preguntas frecuentes
-                  sobre el sistema.
+              <div className="benefit-card">
+                <div className="benefit-icon">🎧</div>
+                <h4>Soporte en español</h4>
+                <p>Equipo técnico local disponible para ayudarte</p>
+              </div>
+
+              <div className="benefit-card">
+                <div className="benefit-icon">🔄</div>
+                <h4>Actualizaciones constantes</h4>
+                <p>Nuevas funcionalidades sin costo adicional</p>
+              </div>
+
+              <div className="benefit-card">
+                <div className="benefit-icon">⚡</div>
+                <h4>Implementación rápida</h4>
+                <p>Empezá a operar en semanas, no en meses</p>
+              </div>
+
+              <div className="benefit-card">
+                <div className="benefit-icon">🎓</div>
+                <h4>Capacitación incluida</h4>
+                <p>Entrenamos a tu equipo para sacar el máximo provecho</p>
+              </div>
+
+              <div className="benefit-card">
+                <div className="benefit-icon">🔒</div>
+                <h4>Seguridad garantizada</h4>
+                <p>Datos encriptados y backups automáticos diarios</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------------------
+            ¿QUÉ INCLUYE?
+           ------------------------------------------------------------------ */}
+        <section className="section section-dark">
+          <div className="container">
+            <h2 className="section-title">¿Qué incluye tu licencia?</h2>
+
+            <div className="includes-grid">
+              <div className="include-item">
+                <div className="include-icon">💻</div>
+                <h4>Sistema Web Completo</h4>
+                <p>Panel administrativo con todos los módulos</p>
+              </div>
+
+              <div className="include-item">
+                <div className="include-icon">📱</div>
+                <h4>App Móvil</h4>
+                <p>Aplicación Android para tus afiliados</p>
+              </div>
+
+              <div className="include-item">
+                <div className="include-icon">🛠️</div>
+                <h4>Soporte Técnico</h4>
+                <p>Asistencia por email, chat y teléfono</p>
+              </div>
+
+              <div className="include-item">
+                <div className="include-icon">📚</div>
+                <h4>Capacitación</h4>
+                <p>Entrenamiento inicial para tu equipo</p>
+              </div>
+
+              <div className="include-item">
+                <div className="include-icon">🔄</div>
+                <h4>Actualizaciones</h4>
+                <p>Nuevas versiones y mejoras incluidas</p>
+              </div>
+
+              <div className="include-item">
+                <div className="include-icon">☁️</div>
+                <h4>Hosting en la Nube</h4>
+                <p>Infraestructura segura y escalable</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------------------
+            MODALIDADES
+           ------------------------------------------------------------------ */}
+        <section id="modalidades" className="section">
+          <div className="container">
+            <h2 className="section-title">Modalidades de contratación</h2>
+            <p className="section-subtitle">
+              Elegí la modalidad que mejor se adapte a tu organización
+            </p>
+
+            <div className="modalities-grid">
+              {/* SaaS */}
+              <div className="modality-card">
+                <div className="modality-icon">☁️</div>
+                <h3>SaaS (Software como Servicio)</h3>
+                <p className="modality-description">
+                  Accedés al sistema mediante una suscripción mensual. 
+                  Nosotros nos encargamos del hosting, actualizaciones y mantenimiento.
                 </p>
-                <p>
-                  Disponibilidad 24 horas al día, 7 días a la semana para
-                  consultas técnicas básicas.
+                <ul className="modality-features">
+                  <li>✓ Sin inversión inicial alta</li>
+                  <li>✓ Actualizaciones automáticas incluidas</li>
+                  <li>✓ Soporte técnico continuo</li>
+                  <li>✓ Escalable según tu crecimiento</li>
+                  <li>✓ Backups y seguridad gestionados</li>
+                  <li>✓ Acceso desde cualquier dispositivo</li>
+                </ul>
+                <p className="modality-ideal">
+                  <strong>Ideal para:</strong> Organizaciones que prefieren costos predecibles 
+                  y no quieren preocuparse por la infraestructura técnica.
                 </p>
+                <button className="btn-modality" onClick={() => scrollToSection("contacto")}>
+                  Consultar por SaaS
+                </button>
+              </div>
+
+              {/* Licencia */}
+              <div className="modality-card">
+                <div className="modality-icon">🔐</div>
+                <h3>Licencia</h3>
+                <p className="modality-description">
+                  Adquirís una licencia de uso del software para instalarlo 
+                  en tu propia infraestructura. Sin entrega de código fuente.
+                </p>
+                <ul className="modality-features">
+                  <li>✓ Pago único o financiado</li>
+                  <li>✓ Control total sobre tus datos</li>
+                  <li>✓ Instalación en servidores propios</li>
+                  <li>✓ Personalización avanzada disponible</li>
+                  <li>✓ Sin dependencia de conexión externa</li>
+                  <li>✓ Soporte técnico opcional</li>
+                </ul>
+                <p className="modality-ideal">
+                  <strong>Ideal para:</strong> Organizaciones que requieren mayor control 
+                  sobre la infraestructura y los datos sensibles.
+                </p>
+                <button className="btn-modality" onClick={() => scrollToSection("contacto")}>
+                  Consultar por Licencia
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------------------
+            CONTACTO
+           ------------------------------------------------------------------ */}
+        <section id="contacto" className="section section-contact">
+          <div className="container">
+            <h2 className="section-title">¿Querés ver Medisoft en acción?</h2>
+            <p className="section-subtitle">
+              Coordinamos una demostración personalizada sin compromiso
+            </p>
+
+            <div className="contact-grid">
+              <div className="contact-card">
+                <div className="contact-icon">📧</div>
+                <h3>Email</h3>
+                <p>Escribinos y te respondemos en menos de 24 hs</p>
+                <a href="mailto:contacto@medisoft.com.ar" className="contact-link">
+                  contacto@medisoft.com.ar
+                </a>
+              </div>
+
+              <div className="contact-card">
+                <div className="contact-icon">📱</div>
+                <h3>WhatsApp</h3>
+                <p>Chateá con nosotros de forma directa</p>
+                <a href="https://wa.me/5491123456789" className="contact-link" target="_blank" rel="noopener noreferrer">
+                  +54 9 11 2345-6789
+                </a>
+              </div>
+
+              <div className="contact-card">
+                <div className="contact-icon">💬</div>
+                <h3>Chat en vivo</h3>
+                <p>Soporte rápido para consultas frecuentes</p>
+                <span className="contact-link">Disponible 24/7</span>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      {/* FOOTER */}
-      <footer className="ms-footer">
-        © 2025 Medisoft. Desarrollo y soporte para obras sociales, prepagas y
-        clínicas.
+      <footer className="landing-footer">
+        <div className="container">
+          <div className="footer-content">
+            <div className="footer-brand">
+              <h3>Medisoft</h3>
+              <p>Software de gestión para prepagas y obras sociales</p>
+            </div>
+            <div className="footer-links">
+              <a href="#inicio">Inicio</a>
+              <a href="#soluciones">Soluciones</a>
+              <a href="#modalidades">Modalidades</a>
+              <a href="#contacto">Contacto</a>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <p>© 2025 Medisoft. Todos los derechos reservados.</p>
+          </div>
+        </div>
       </footer>
     </>
   );

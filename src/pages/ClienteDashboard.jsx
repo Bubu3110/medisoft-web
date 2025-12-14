@@ -1,29 +1,56 @@
-// src/pages/ClienteDashboard.jsx
-// ---------------------------------------------------------------------
-// Dashboard del portal de clientes de Medisoft (vista web).
-// Después del login del cliente, lo vamos a redirigir a /cliente
-// para que vea este resumen general.
-// ---------------------------------------------------------------------
+// ===========================================================
+// CLIENTE DASHBOARD - Panel principal del cliente
+// -----------------------------------------------------------
+// Home / Dashboard del portal de clientes de Medisoft (vista web).
+// Equivalente al HomeFragment de la app móvil:
+//
+//  - Perfil
+//  - Facturas
+//  - Pagos
+//  - Incidentes
+//  - Ayuda
+//  - Cerrar sesión
+//
+// Autor: Micaela Bugueyro
+// ===========================================================
 
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import logoMedisoft from "../assets/logo-medisoft.png";
 import "../styles/clienteDashboard.css";
+import { useAuth } from "../context/AuthContext";
 
 export default function ClienteDashboard() {
-  // Más adelante vamos a reemplazar los datos “hardcodeados” por
-  // datos reales de tu API (las mismas facturas/pagos que ve en la app).
+  const { user, cliente, logout } = useAuth();
+  const navigate = useNavigate();
+
+  // Nombre que muestro en el saludo
+  const displayName =
+    cliente?.razon_social || user?.nombre || "bienvenido a Medisoft";
+
+  // -----------------------------------------------------------
+  // Función para cerrar sesión
+  // Primero limpio la sesión y después voy a la pantalla de
+  // agradecimiento (/logout) igual que en la app Android
+  // -----------------------------------------------------------
+  const handleLogout = () => {
+    logout();
+    navigate("/logout");
+  };
 
   return (
     <>
       <Header />
 
       <main className="cliente-dashboard-page">
-        {/* BLOQUE SUPERIOR: presentación + resumen rápido */}
+        {/* =====================================================
+            BLOQUE SUPERIOR: presentación + resumen
+            ===================================================== */}
         <section className="cliente-dashboard-hero">
           {/* COLUMNA IZQUIERDA */}
           <div className="cliente-dashboard-left">
-            {/* Logo redondo tipo app con efecto de profundidad */}
+            {/* Logo redondo tipo app */}
             <div className="cliente-dashboard-logo-circle">
               <img
                 src={logoMedisoft}
@@ -33,13 +60,13 @@ export default function ClienteDashboard() {
             </div>
 
             <h1 className="cliente-dashboard-title">
-              Hola, bienvenido a tu portal
+              Hola, {displayName}
             </h1>
 
             <p className="cliente-dashboard-subtitle">
-              Desde acá vas a poder consultar tus facturas, revisar tus pagos y
-              hacer seguimiento de tus incidentes, usando la misma cuenta que
-              en la app móvil de Medisoft.
+              Este es tu panel principal de Medisoft. Desde acá podés acceder a
+              tu perfil, ver tus facturas, revisar tus pagos y hacer
+              seguimiento de tus incidentes, igual que en la app móvil.
             </p>
 
             <ul className="cliente-dashboard-highlights">
@@ -56,7 +83,7 @@ export default function ClienteDashboard() {
             </ul>
           </div>
 
-          {/* COLUMNA DERECHA */}
+          {/* COLUMNA DERECHA: tarjeta de resumen */}
           <div className="cliente-dashboard-right">
             <div className="cliente-dashboard-summary-card">
               <h2>Resumen rápido</h2>
@@ -77,61 +104,92 @@ export default function ClienteDashboard() {
                   <span className="kpi-value">15/11/2025</span>
                 </div>
               </div>
-
-              <p className="cliente-dashboard-summary-text">
-                Estos datos son de ejemplo. Más adelante los vamos a conectar
-                con tu API real usando los mismos endpoints que la app móvil.
-              </p>
             </div>
           </div>
         </section>
 
-        {/* BLOQUE INFERIOR: acciones principales del portal */}
+        {/* =====================================================
+            BLOQUE CENTRAL: accesos rápidos
+            ===================================================== */}
         <section className="cliente-dashboard-actions">
           <h2 className="cliente-dashboard-actions-title">
             ¿Qué querés hacer hoy?
           </h2>
 
           <div className="cliente-dashboard-actions-grid">
+            {/* PERFIL */}
+            <button
+              type="button"
+              className="cliente-dashboard-action-card perfil"
+              onClick={() => navigate("/cliente/perfil")}
+            >
+              <span className="action-icon">👤</span>
+              <h3>Perfil</h3>
+              <p>Consultá tus datos básicos y de contacto.</p>
+            </button>
+
+            {/* FACTURAS */}
             <button
               type="button"
               className="cliente-dashboard-action-card facturas"
-              onClick={() =>
-                alert("Más adelante te llevo a la sección de Facturas")
-              }
+              onClick={() => navigate("/cliente/facturas")}
             >
-              <h3>Ver mis facturas</h3>
-              <p>
-                Consultá el detalle de tus facturas, estados y fechas de
-                vencimiento.
-              </p>
+              <span className="action-icon">📄</span>
+              <h3>Facturas</h3>
+              <p>Ver facturas emitidas, pendientes y vencidas.</p>
             </button>
 
+            {/* PAGOS */}
             <button
               type="button"
               className="cliente-dashboard-action-card pagos"
-              onClick={() =>
-                alert("Más adelante te llevo a la sección de Pagos")
-              }
+              onClick={() => navigate("/cliente/pagos")}
             >
-              <h3>Ver mis pagos</h3>
-              <p>
-                Revisá pagos realizados, montos, fechas y métodos utilizados.
-              </p>
+              <span className="action-icon">💳</span>
+              <h3>Pagos</h3>
+              <p>Revisar el historial de pagos realizados.</p>
             </button>
 
+            {/* INCIDENTES */}
             <button
               type="button"
               className="cliente-dashboard-action-card incidentes"
-              onClick={() =>
-                alert("Más adelante te llevo a la sección de Incidentes")
-              }
+              onClick={() => navigate("/cliente/incidentes")}
             >
-              <h3>Incidentes y soporte</h3>
-              <p>
-                Cargá un nuevo incidente o seguí el estado de los que ya
-                reportaste.
-              </p>
+              <span className="action-icon">⚠️</span>
+              <h3>Incidentes</h3>
+              <p>Cargar un incidente nuevo o seguir los existentes.</p>
+            </button>
+
+            {/* AYUDA */}
+            <button
+              type="button"
+              className="cliente-dashboard-action-card ayuda"
+              onClick={() => navigate("/cliente/ayuda")}
+            >
+              <span className="action-icon">❓</span>
+              <h3>Ayuda</h3>
+              <p>Preguntas frecuentes y canales de soporte.</p>
+            </button>
+          </div>
+        </section>
+
+        {/* =====================================================
+            BLOQUE INFERIOR: Cerrar sesión
+            ===================================================== */}
+        <section className="cliente-dashboard-logout">
+          <div className="cliente-dashboard-logout-card">
+            <p className="cliente-dashboard-logout-text">
+              Por seguridad, te recomiendo cerrar sesión cuando termines de usar
+              el portal, especialmente si estás en una computadora compartida.
+            </p>
+
+            <button
+              type="button"
+              className="cliente-dashboard-logout-btn"
+              onClick={handleLogout}
+            >
+              Cerrar sesión
             </button>
           </div>
         </section>

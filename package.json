@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://Bubu3110.github.io/medisoft_web/",
+  "homepage": "https://Bubu3110.github.io/Medisoft_web/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

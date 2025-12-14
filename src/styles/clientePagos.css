@@ -1,0 +1,189 @@
+/* ===========================================================
+   ARCHIVO: clientePagos.css
+   -----------------------------------------------------------
+   Estilos para la página de historial de pagos del cliente.
+   
+   Autor: Micaela Bugueyro
+   =========================================================== */
+
+/* ===========================================================
+   PÁGINA PRINCIPAL
+   =========================================================== */
+.cliente-pagos-page {
+  min-height: calc(100vh - 80px);
+  background: #f5fbfa;
+  padding: 30px 24px 60px;
+}
+
+/* ===========================================================
+   HEADER DE LA PÁGINA
+   =========================================================== */
+.cliente-pagos-header {
+  max-width: 1120px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.cliente-pagos-title-wrap {
+  flex: 1;
+}
+
+.cliente-pagos-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #005f5a;
+  margin: 0 0 6px;
+}
+
+.cliente-pagos-subtitle {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ===========================================================
+   CONTENIDO
+   =========================================================== */
+.cliente-pagos-content {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Estado de carga */
+.cliente-pagos-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: #64748b;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 118, 106, 0.08);
+}
+
+/* Error */
+.cliente-pagos-error {
+  text-align: center;
+  padding: 40px 20px;
+  background: #fff5f5;
+  border-radius: 16px;
+  border: 1px solid #ffcdd2;
+}
+
+.cliente-pagos-error p {
+  color: #c62828;
+  margin: 0 0 16px;
+}
+
+/* Lista vacía */
+.cliente-pagos-empty {
+  text-align: center;
+  padding: 60px 20px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 118, 106, 0.08);
+}
+
+.cliente-pagos-empty p {
+  font-size: 1.1rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ===========================================================
+   LISTA DE PAGOS
+   =========================================================== */
+.cliente-pagos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ===========================================================
+   CARD DE PAGO
+   =========================================================== */
+.pago-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 16px rgba(0, 118, 106, 0.08);
+  transition: all 0.2s ease;
+}
+
+.pago-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 6px 20px rgba(0, 118, 106, 0.12);
+}
+
+/* Ícono del método de pago */
+.pago-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: #e6f6f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+/* Info del pago */
+.pago-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pago-fecha {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.pago-metodo {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.pago-factura {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* Monto */
+.pago-monto {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2e7d32;
+  white-space: nowrap;
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+@media (max-width: 768px) {
+  .cliente-pagos-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pago-card {
+    flex-wrap: wrap;
+  }
+
+  .pago-monto {
+    width: 100%;
+    text-align: right;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #e6f6f3;
+  }
+}

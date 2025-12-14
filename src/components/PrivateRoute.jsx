@@ -1,26 +1,44 @@
-// src/components/PrivateRoute.jsx
+// ===========================================================
+// PRIVATE ROUTE - Protección de rutas privadas
+// -----------------------------------------------------------
+// Este componente protege las páginas que requieren que el
+// usuario esté logueado (portal del cliente).
+//
+// Cómo funciona:
+//  - Busca el token "ms_token" en localStorage
+//  - Si existe el token → deja pasar al usuario
+//  - Si NO existe → redirige al login de cliente
+//
+// Lo uso en App.jsx para envolver las rutas del portal:
+//   <PrivateRoute>
+//     <ClienteDashboard />
+//   </PrivateRoute>
+//
+// Autor: Micaela Bugueyro
+// ===========================================================
+
 import React from "react";
 import { Navigate } from "react-router-dom";
 
-/**
- * PrivateRoute
- *
- * Por ahora es un wrapper simple:
- * - Si hay un "token" en localStorage, deja pasar.
- * - Si no hay token, redirige al login de cliente.
- *
- * Más adelante lo podemos mejorar para distinguir
- * roles (cliente, admin interno, etc.).
- */
 export default function PrivateRoute({ children }) {
-  // Busco un token guardado (después lo vamos a setear al hacer login)
-  const token = localStorage.getItem("medisoft_token");
+  // -----------------------------------------------------------
+  // Busco el token que guarda el AuthContext cuando el usuario
+  // hace login. Si existe, significa que está autenticado.
+  // -----------------------------------------------------------
+  const token = localStorage.getItem("ms_token");
 
+  // -----------------------------------------------------------
+  // Si no hay token, el usuario no está logueado.
+  // Lo redirijo al login de cliente.
+  // El "replace" evita que pueda volver atrás con el botón.
+  // -----------------------------------------------------------
   if (!token) {
-    // Si no está logueado, lo mando al login de cliente
     return <Navigate to="/login-cliente" replace />;
   }
 
-  // Si está autenticado, muestro la página protegida
+  // -----------------------------------------------------------
+  // Si llegó hasta acá es porque tiene token válido.
+  // Muestro el contenido de la página protegida (children).
+  // -----------------------------------------------------------
   return children;
 }

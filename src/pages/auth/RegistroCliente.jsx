@@ -1,33 +1,47 @@
 // src/pages/auth/RegistroCliente.jsx
-// Registro de usuario (similar a la app móvil) pero con layout profesional web.
+// Pantalla de registro de CLIENTE para el portal web de Medisoft.
+// Acá permito que el cliente que contrata el software (obra social / prepaga)
+// pueda crear su cuenta para acceder al sistema web.
+//
+// Autor: Micaela Bugueyro
 
 import React, { useState } from "react";
 import Header from "../../components/Header";
 import logoMedisoft from "../../assets/logo-medisoft.png";
+import { API_BASE_URL } from "../../config/api";
 
 export default function RegistroCliente() {
-  // Estado del formulario: mismos campos que la app
+  // Estado del formulario
   const [formData, setFormData] = useState({
-    nombre: "",
+    razonSocial: "",
     email: "",
-    dni: "",
+    dniCuit: "",
     telefono: "",
     password: "",
     passwordConfirmation: "",
-    aceptaTerminos: false,
   });
 
+  // Estado para mostrar/ocultar contraseñas
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
+
+  // Estado para mostrar errores de validación por campo
   const [errors, setErrors] = useState({});
+  
+  // Mensaje general (éxito o error que viene del backend)
   const [mensaje, setMensaje] = useState("");
+  
+  // Flag para deshabilitar el botón mientras se envía la request
   const [enviando, setEnviando] = useState(false);
 
-  // Cambio de campos
+  // handleChange:
+  // Actualizo el estado del formulario y limpio el error de ese campo
   const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
+    const { name, value } = e.target;
 
     setFormData((prev) => ({
       ...prev,
-      [name]: type === "checkbox" ? checked : value,
+      [name]: value,
     }));
 
     setErrors((prev) => ({
@@ -36,13 +50,14 @@ export default function RegistroCliente() {
     }));
   };
 
-  // Validaciones: espejo de la app, con regla de contraseña 8–10 caracteres
+  // validate:
+  // Validaciones de front antes de llamar a la API
   const validate = () => {
     const newErrors = {};
 
-    // NOMBRE
-    if (!formData.nombre.trim()) {
-      newErrors.nombre = "Ingresá tu nombre completo.";
+    // RAZÓN SOCIAL / EMPRESA
+    if (!formData.razonSocial.trim()) {
+      newErrors.razonSocial = "Ingresá la razón social o nombre de la empresa.";
     }
 
     // EMAIL
@@ -52,28 +67,30 @@ export default function RegistroCliente() {
       newErrors.email = "Correo electrónico inválido.";
     }
 
-    // DNI (7 u 8 dígitos)
-    if (!formData.dni.trim()) {
-      newErrors.dni = "Ingresá tu DNI.";
-    } else if (!/^\d{7,8}$/.test(formData.dni)) {
-      newErrors.dni = "El DNI debe tener 7 u 8 dígitos.";
+    // DNI / CUIT / CUIL (7 a 11 dígitos para cubrir todos los casos)
+    if (!formData.dniCuit.trim()) {
+      newErrors.dniCuit = "Ingresá tu DNI, CUIT o CUIL.";
+    } else {
+      // Limpio guiones y espacios para validar solo números
+      const cleanDniCuit = formData.dniCuit.replace(/[-\s]/g, "");
+      if (!/^\d{7,11}$/.test(cleanDniCuit)) {
+        newErrors.dniCuit = "El DNI debe tener 7-8 dígitos, o el CUIT/CUIL 11 dígitos.";
+      }
     }
 
-    // TELÉFONO (opcional)
+    // TELÉFONO (opcional, pero si lo pone tiene que ser válido)
     if (formData.telefono.trim()) {
       const cleanPhone = formData.telefono.replace(/[^0-9+]/g, "");
-      // Formato simple: +54911..., o 11 + 8 dígitos
-      if (!/^(\+54[0-9]{10,12}|11[0-9]{8})$/.test(cleanPhone)) {
-        newErrors.telefono =
-          "Formato sugerido: +5491123456789 o 1123456789.";
+      if (cleanPhone.length < 8) {
+        newErrors.telefono = "El teléfono parece muy corto.";
       }
     }
 
     // PASSWORD
     if (!formData.password) {
       newErrors.password = "Ingresá una contraseña.";
-    } else if (formData.password.length < 8 || formData.password.length > 10) {
-      newErrors.password = "La contraseña debe tener entre 8 y 10 caracteres.";
+    } else if (formData.password.length < 6) {
+      newErrors.password = "La contraseña debe tener al menos 6 caracteres.";
     }
 
     // CONFIRMACIÓN
@@ -83,67 +100,67 @@ export default function RegistroCliente() {
       newErrors.passwordConfirmation = "Las contraseñas no coinciden.";
     }
 
-    // TÉRMINOS
-    if (!formData.aceptaTerminos) {
-      newErrors.aceptaTerminos =
-        "Tenés que aceptar los términos y condiciones.";
-    }
-
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  // Envío (después conectamos con tu API real)
+  // handleSubmit:
+  // Envío del formulario a la API
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMensaje("");
+    setErrors({});
 
     if (!validate()) return;
 
     try {
       setEnviando(true);
 
-      // 🔹 Ejemplo de cómo se integraría con tu API (misma que la app):
-      //
-      // const response = await fetch("https://api.medisoft.com.ar/api/register", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({
-      //     nombre: formData.nombre,
-      //     email: formData.email,
-      //     dni: formData.dni,
-      //     telefono: formData.telefono || null,
-      //     password: formData.password,
-      //     password_confirmation: formData.passwordConfirmation,
-      //   }),
-      // });
-      //
-      // const data = await response.json();
-      // if (!response.ok) throw new Error(data.message || "Error en el registro");
-
-      console.log("Datos enviados (simulación web):", {
-        nombre: formData.nombre,
-        email: formData.email,
-        dni: formData.dni,
-        telefono: formData.telefono || null,
+      // Armo el payload que espera mi API PHP (register.php)
+      const payload = {
+        nombre: formData.razonSocial.trim(),
+        razon_social: formData.razonSocial.trim(),
+        email: formData.email.trim(),
+        dni: formData.dniCuit.replace(/[-\s]/g, "").trim(),
+        cuit: formData.dniCuit.replace(/[-\s]/g, "").trim(),
+        telefono: formData.telefono.trim() || null,
         password: formData.password,
         password_confirmation: formData.passwordConfirmation,
+      };
+
+      const response = await fetch(`${API_BASE_URL}/register.php`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
       });
 
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || data.ok === false) {
+        const msg =
+          data.message ||
+          data.error ||
+          "Hubo un problema al procesar el registro.";
+        throw new Error(msg);
+      }
+
+      // Mensaje de éxito
       setMensaje(
-        "Registro enviado correctamente. Revisá tu correo para confirmar la cuenta y acceder a Medisoft."
+        data.message ||
+          "Registro exitoso. Revisá tu correo para verificar tu cuenta."
       );
 
-      // Si querés vaciar el formulario después:
-      // setFormData({
-      //   nombre: "",
-      //   email: "",
-      //   dni: "",
-      //   telefono: "",
-      //   password: "",
-      //   passwordConfirmation: "",
-      //   aceptaTerminos: false,
-      // });
+      // Limpio el formulario
+      setFormData({
+        razonSocial: "",
+        email: "",
+        dniCuit: "",
+        telefono: "",
+        password: "",
+        passwordConfirmation: "",
+      });
     } catch (err) {
       console.error(err);
       setMensaje(
@@ -175,51 +192,52 @@ export default function RegistroCliente() {
                 <div>
                   <h1 className="ms-register-title">Bienvenidos a Medisoft</h1>
                   <p className="ms-register-subtitle">
-                    Plataforma de gestión para prepagas, obras sociales y
-                    clínicas.
+                    Plataforma de gestión para obras sociales y prepagas.
                   </p>
                 </div>
               </div>
 
               <p className="ms-register-text">
                 Desde este formulario vas a poder crear tu cuenta en Medisoft
-                para acceder al portal, ver tus facturas, pagos e incidentes y
-                mantener tus datos siempre actualizados.
+                para acceder al portal web, consultar facturas, pagos e
+                incidentes y mantener la información de tu organización siempre
+                actualizada.
               </p>
 
               <ul className="ms-register-bullets">
                 <li>✔ Acceso a facturas y pagos desde la web y la app.</li>
                 <li>✔ Consulta y seguimiento de incidentes en tiempo real.</li>
-                <li>✔ Tus datos siempre disponibles las 24 horas.</li>
-                <li>✔ Diseño pensado para instituciones de salud argentinas.</li>
+                <li>✔ Información disponible las 24 horas.</li>
+                <li>
+                  ✔ Diseño pensado para empresas de salud argentinas (obras
+                  sociales y prepagas).
+                </li>
               </ul>
             </div>
 
-            {/* Columna derecha: formulario (campos iguales a la app) */}
+            {/* Columna derecha: formulario */}
             <div className="ms-card ms-register-card">
               <h2 className="ms-register-card-title">Crear cuenta</h2>
               <p className="ms-register-card-text">
-                Completá tus datos. Vas a recibir un correo para confirmar tu
-                cuenta antes de poder ingresar al sistema.
+                Completá los datos de tu empresa. Vas a recibir un correo para
+                confirmar tu cuenta antes de poder ingresar al sistema.
               </p>
 
               <form onSubmit={handleSubmit} className="ms-register-form">
-                {/* NOMBRE */}
+                {/* RAZÓN SOCIAL / EMPRESA */}
                 <div className="ms-form-group">
-                  <label htmlFor="nombre">Nombre completo *</label>
+                  <label htmlFor="razonSocial">Razón Social / Empresa *</label>
                   <input
-                    id="nombre"
-                    name="nombre"
+                    id="razonSocial"
+                    name="razonSocial"
                     type="text"
-                    className={`ms-input ${
-                      errors.nombre ? "ms-input-error" : ""
-                    }`}
-                    placeholder="Ej: Laura Pérez"
-                    value={formData.nombre}
+                    className={`ms-input ${errors.razonSocial ? "ms-input-error" : ""}`}
+                    placeholder="Ej: Obra Social del Personal de..."
+                    value={formData.razonSocial}
                     onChange={handleChange}
                   />
-                  {errors.nombre && (
-                    <span className="ms-error-text">{errors.nombre}</span>
+                  {errors.razonSocial && (
+                    <span className="ms-error-text">{errors.razonSocial}</span>
                   )}
                 </div>
 
@@ -230,10 +248,8 @@ export default function RegistroCliente() {
                     id="email"
                     name="email"
                     type="email"
-                    className={`ms-input ${
-                      errors.email ? "ms-input-error" : ""
-                    }`}
-                    placeholder="Ej: laura.perez@mail.com"
+                    className={`ms-input ${errors.email ? "ms-input-error" : ""}`}
+                    placeholder="Ej: contacto@empresa.com"
                     value={formData.email}
                     onChange={handleChange}
                   />
@@ -242,20 +258,20 @@ export default function RegistroCliente() {
                   )}
                 </div>
 
-                {/* DNI */}
+                {/* DNI / CUIT / CUIL */}
                 <div className="ms-form-group">
-                  <label htmlFor="dni">DNI *</label>
+                  <label htmlFor="dniCuit">DNI / CUIT / CUIL *</label>
                   <input
-                    id="dni"
-                    name="dni"
+                    id="dniCuit"
+                    name="dniCuit"
                     type="text"
-                    className={`ms-input ${errors.dni ? "ms-input-error" : ""}`}
-                    placeholder="Ej: 28456789"
-                    value={formData.dni}
+                    className={`ms-input ${errors.dniCuit ? "ms-input-error" : ""}`}
+                    placeholder="Ej: 20-12345678-9 o 12345678"
+                    value={formData.dniCuit}
                     onChange={handleChange}
                   />
-                  {errors.dni && (
-                    <span className="ms-error-text">{errors.dni}</span>
+                  {errors.dniCuit && (
+                    <span className="ms-error-text">{errors.dniCuit}</span>
                   )}
                 </div>
 
@@ -266,10 +282,8 @@ export default function RegistroCliente() {
                     id="telefono"
                     name="telefono"
                     type="tel"
-                    className={`ms-input ${
-                      errors.telefono ? "ms-input-error" : ""
-                    }`}
-                    placeholder="Ej: +5491123456789"
+                    className={`ms-input ${errors.telefono ? "ms-input-error" : ""}`}
+                    placeholder="Ej: 1123456789"
                     value={formData.telefono}
                     onChange={handleChange}
                   />
@@ -280,20 +294,26 @@ export default function RegistroCliente() {
 
                 {/* PASSWORD */}
                 <div className="ms-form-group">
-                  <label htmlFor="password">
-                    Contraseña (8 a 10 caracteres) *
-                  </label>
-                  <input
-                    id="password"
-                    name="password"
-                    type="password"
-                    className={`ms-input ${
-                      errors.password ? "ms-input-error" : ""
-                    }`}
-                    placeholder="Definí una contraseña segura"
-                    value={formData.password}
-                    onChange={handleChange}
-                  />
+                  <label htmlFor="password">Contraseña (mínimo 6 caracteres) *</label>
+                  <div className="ms-password-wrapper">
+                    <input
+                      id="password"
+                      name="password"
+                      type={showPassword ? "text" : "password"}
+                      className={`ms-input ${errors.password ? "ms-input-error" : ""}`}
+                      placeholder="Definí una contraseña segura"
+                      value={formData.password}
+                      onChange={handleChange}
+                    />
+                    <button
+                      type="button"
+                      className="ms-password-toggle"
+                      onClick={() => setShowPassword(!showPassword)}
+                      title={showPassword ? "Ocultar" : "Ver"}
+                    >
+                      {showPassword ? "🙈" : "👁️"}
+                    </button>
+                  </div>
                   {errors.password && (
                     <span className="ms-error-text">{errors.password}</span>
                   )}
@@ -301,52 +321,35 @@ export default function RegistroCliente() {
 
                 {/* CONFIRMAR PASSWORD */}
                 <div className="ms-form-group">
-                  <label htmlFor="passwordConfirmation">
-                    Confirmar contraseña *
-                  </label>
-                  <input
-                    id="passwordConfirmation"
-                    name="passwordConfirmation"
-                    type="password"
-                    className={`ms-input ${
-                      errors.passwordConfirmation ? "ms-input-error" : ""
-                    }`}
-                    placeholder="Repetí la contraseña"
-                    value={formData.passwordConfirmation}
-                    onChange={handleChange}
-                  />
+                  <label htmlFor="passwordConfirmation">Confirmar contraseña *</label>
+                  <div className="ms-password-wrapper">
+                    <input
+                      id="passwordConfirmation"
+                      name="passwordConfirmation"
+                      type={showPasswordConfirm ? "text" : "password"}
+                      className={`ms-input ${errors.passwordConfirmation ? "ms-input-error" : ""}`}
+                      placeholder="Repetí la contraseña"
+                      value={formData.passwordConfirmation}
+                      onChange={handleChange}
+                    />
+                    <button
+                      type="button"
+                      className="ms-password-toggle"
+                      onClick={() => setShowPasswordConfirm(!showPasswordConfirm)}
+                      title={showPasswordConfirm ? "Ocultar" : "Ver"}
+                    >
+                      {showPasswordConfirm ? "🙈" : "👁️"}
+                    </button>
+                  </div>
                   {errors.passwordConfirmation && (
-                    <span className="ms-error-text">
-                      {errors.passwordConfirmation}
-                    </span>
+                    <span className="ms-error-text">{errors.passwordConfirmation}</span>
                   )}
                 </div>
 
-                {/* TÉRMINOS */}
-                <div className="ms-form-group ms-form-group-inline">
-                  <input
-                    id="aceptaTerminos"
-                    name="aceptaTerminos"
-                    type="checkbox"
-                    checked={formData.aceptaTermimos}
-                    onChange={handleChange}
-                  />
-                  <label htmlFor="aceptaTerminos">
-                    Acepto los términos y condiciones del servicio Medisoft.
-                  </label>
-                </div>
-                {errors.aceptaTerminos && (
-                  <span className="ms-error-text">
-                    {errors.aceptaTerminos}
-                  </span>
-                )}
+                {/* Mensaje general (éxito / error) */}
+                {mensaje && <p className="ms-register-message">{mensaje}</p>}
 
-                {/* Mensaje general */}
-                {mensaje && (
-                  <p className="ms-register-message">{mensaje}</p>
-                )}
-
-                {/* Botón */}
+                {/* Botón de envío */}
                 <button
                   type="submit"
                   className="ms-btn-primary ms-btn-full"

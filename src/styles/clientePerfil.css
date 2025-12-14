@@ -1,0 +1,254 @@
+/* ===========================================================
+   ARCHIVO: clientePerfil.css
+   -----------------------------------------------------------
+   Estilos para la página de perfil del cliente.
+   
+   Autor: Micaela Bugueyro
+   =========================================================== */
+
+/* ===========================================================
+   PÁGINA PRINCIPAL
+   =========================================================== */
+.cliente-perfil-page {
+  min-height: calc(100vh - 80px);
+  background: #f5fbfa;
+  padding: 30px 24px 60px;
+}
+
+/* ===========================================================
+   HEADER DE LA PÁGINA
+   =========================================================== */
+.cliente-perfil-header {
+  max-width: 800px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.cliente-perfil-title-wrap {
+  flex: 1;
+}
+
+.cliente-perfil-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #005f5a;
+  margin: 0 0 6px;
+}
+
+.cliente-perfil-subtitle {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ===========================================================
+   CONTENIDO
+   =========================================================== */
+.cliente-perfil-content {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===========================================================
+   CARD PRINCIPAL DEL PERFIL
+   =========================================================== */
+.perfil-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 8px 30px rgba(0, 118, 106, 0.1);
+}
+
+/* ===========================================================
+   SECCIÓN DEL AVATAR
+   =========================================================== */
+.perfil-avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e6f6f3;
+}
+
+.perfil-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #008f7a, #006955);
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 25px rgba(0, 143, 122, 0.3);
+}
+
+.perfil-nombre {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #334155;
+  margin: 0 0 6px;
+  text-align: center;
+}
+
+.perfil-plan {
+  padding: 4px 14px;
+  background: #e6f6f3;
+  color: #006955;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* ===========================================================
+   DATOS DEL PERFIL
+   =========================================================== */
+.perfil-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.perfil-dato {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #f5fbfa;
+  border-radius: 14px;
+}
+
+.dato-icon {
+  font-size: 1.3rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e6f6f3;
+  border-radius: 10px;
+}
+
+.dato-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dato-label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.dato-valor {
+  font-size: 0.95rem;
+  color: #334155;
+  font-weight: 500;
+}
+
+/* ===========================================================
+   ACCIONES
+   =========================================================== */
+.perfil-acciones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-perfil {
+  flex: 1;
+  min-width: 180px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-editar {
+  background: #f5fbfa;
+  border: 1px solid #cde7e4;
+  color: #006955;
+}
+
+.btn-editar:hover {
+  background: #e6f6f3;
+  border-color: #008f7a;
+}
+
+.btn-password {
+  background: linear-gradient(135deg, #008f7a, #006955);
+  border: none;
+  color: #ffffff;
+}
+
+.btn-password:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 143, 122, 0.3);
+}
+
+/* ===========================================================
+   CARD DE INFORMACIÓN
+   =========================================================== */
+.perfil-info-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 16px rgba(0, 118, 106, 0.08);
+  border-left: 4px solid #008f7a;
+}
+
+.perfil-info-card h3 {
+  font-size: 1rem;
+  color: #005f5a;
+  margin: 0 0 8px;
+}
+
+.perfil-info-card p {
+  font-size: 0.9rem;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.perfil-info-card strong {
+  color: #334155;
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+@media (max-width: 768px) {
+  .cliente-perfil-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .perfil-card {
+    padding: 24px 20px;
+  }
+
+  .perfil-acciones {
+    flex-direction: column;
+  }
+
+  .btn-perfil {
+    width: 100%;
+  }
+}

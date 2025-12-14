@@ -1,0 +1,406 @@
+/* ===========================================================
+   ARCHIVO: clienteAyuda.css
+   -----------------------------------------------------------
+   Estilos para la página de ayuda del cliente.
+   Incluye carrusel, FAQ y contacto.
+   
+   Autor: Micaela Bugueyro
+   =========================================================== */
+
+/* ===========================================================
+   PÁGINA PRINCIPAL
+   =========================================================== */
+.cliente-ayuda-page {
+  min-height: calc(100vh - 80px);
+  background: #f5fbfa;
+  padding: 30px 24px 60px;
+}
+
+/* ===========================================================
+   HEADER DE LA PÁGINA
+   =========================================================== */
+.cliente-ayuda-header {
+  max-width: 1120px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.cliente-ayuda-title-wrap {
+  flex: 1;
+}
+
+.cliente-ayuda-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #005f5a;
+  margin: 0 0 6px;
+}
+
+.cliente-ayuda-subtitle {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ===========================================================
+   CONTENIDO
+   =========================================================== */
+.cliente-ayuda-content {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #005f5a;
+  margin: 0 0 20px;
+}
+
+/* ===========================================================
+   CARRUSEL - AJUSTADO PARA MOSTRAR IMAGEN COMPLETA
+   =========================================================== */
+.ayuda-carrusel-section {
+  width: 100%;
+}
+
+.ayuda-carrusel {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 118, 106, 0.15);
+  background: #005f5a;
+}
+
+.carrusel-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.carrusel-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carrusel-slide.active {
+  opacity: 1;
+}
+
+.carrusel-slide img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.carrusel-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: #ffffff;
+}
+
+.carrusel-overlay h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.carrusel-overlay p {
+  font-size: 1rem;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* Botones de navegación */
+.carrusel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #005f5a;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  z-index: 5;
+}
+
+.carrusel-btn:hover {
+  background: #ffffff;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.carrusel-prev {
+  left: 20px;
+}
+
+.carrusel-next {
+  right: 20px;
+}
+
+/* Indicadores (puntos) */
+.carrusel-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.carrusel-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.carrusel-dot.active {
+  background: #ffffff;
+  transform: scale(1.2);
+}
+
+.carrusel-dot:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* ===========================================================
+   FAQ - PREGUNTAS FRECUENTES
+   =========================================================== */
+.ayuda-faq-section {
+  width: 100%;
+}
+
+.faq-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 118, 106, 0.08);
+  transition: all 0.2s ease;
+}
+
+.faq-item:hover {
+  box-shadow: 0 6px 20px rgba(0, 118, 106, 0.12);
+}
+
+.faq-item.abierto {
+  box-shadow: 0 8px 25px rgba(0, 118, 106, 0.15);
+}
+
+.faq-pregunta {
+  width: 100%;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #334155;
+  transition: all 0.2s ease;
+}
+
+.faq-pregunta:hover {
+  background: #f5fbfa;
+}
+
+.faq-item.abierto .faq-pregunta {
+  background: #e6f6f3;
+  color: #005f5a;
+}
+
+.faq-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e6f6f3;
+  color: #008f7a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.faq-item.abierto .faq-icon {
+  background: #008f7a;
+  color: #ffffff;
+}
+
+.faq-respuesta {
+  padding: 0 24px 20px;
+  animation: faqSlideDown 0.3s ease;
+}
+
+@keyframes faqSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.faq-respuesta p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+/* ===========================================================
+   CONTACTO
+   =========================================================== */
+.ayuda-contacto-section {
+  width: 100%;
+}
+
+.contacto-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.contacto-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 118, 106, 0.08);
+  transition: all 0.2s ease;
+}
+
+.contacto-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 118, 106, 0.15);
+}
+
+.contacto-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.contacto-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #005f5a;
+  margin: 0 0 10px;
+}
+
+.contacto-card p {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+@media (max-width: 768px) {
+  .cliente-ayuda-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ayuda-carrusel {
+    height: 350px;
+    border-radius: 16px;
+  }
+
+  .carrusel-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+  }
+
+  .carrusel-prev {
+    left: 10px;
+  }
+
+  .carrusel-next {
+    right: 10px;
+  }
+
+  .carrusel-overlay {
+    padding: 20px;
+  }
+
+  .carrusel-overlay h3 {
+    font-size: 1.2rem;
+  }
+
+  .carrusel-overlay p {
+    font-size: 0.9rem;
+  }
+
+  .faq-pregunta {
+    padding: 16px 18px;
+    font-size: 0.95rem;
+  }
+
+  .contacto-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .ayuda-carrusel {
+    height: 280px;
+  }
+
+  .carrusel-dots {
+    bottom: 15px;
+  }
+
+  .carrusel-dot {
+    width: 10px;
+    height: 10px;
+  }
+}

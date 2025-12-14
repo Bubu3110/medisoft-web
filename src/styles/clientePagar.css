@@ -1,0 +1,287 @@
+/* ===========================================================
+   PÁGINA DE PAGO - CLIENTE
+   Autor: Micaela Bugueyro
+   =========================================================== */
+
+.cliente-pagar-page {
+  background: var(--color-bg, #f5fbfa);
+  min-height: calc(100vh - 72px);
+  padding: 24px;
+}
+
+.cliente-pagar-header {
+  max-width: 1000px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cliente-pagar-title {
+  font-size: 1.8rem;
+  color: var(--color-primary, #008f7a);
+  margin: 0;
+}
+
+.cliente-pagar-content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Grid de 2 columnas + comprobante abajo */
+.cliente-pagar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* Cards */
+.cliente-pagar-factura-card,
+.cliente-pagar-qr-card,
+.cliente-pagar-comprobante-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.cliente-pagar-comprobante-card {
+  grid-column: 1 / -1;
+}
+
+.cliente-pagar-factura-card h2,
+.cliente-pagar-qr-card h2,
+.cliente-pagar-comprobante-card h2 {
+  font-size: 1.2rem;
+  color: var(--color-primary-dark, #006955);
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--color-primary-soft, #e6f6f3);
+}
+
+/* Detalles de la factura */
+.factura-detalle-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.factura-detalle-row.total {
+  border-bottom: none;
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 2px solid var(--color-primary-soft, #e6f6f3);
+}
+
+.detalle-label {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.detalle-valor {
+  font-weight: 500;
+  color: #333;
+}
+
+.detalle-valor.monto {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-primary, #008f7a);
+}
+
+/* QR */
+.qr-container {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.qr-image {
+  max-width: 220px;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Alias */
+.alias-container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.alias-label {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.alias-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--color-primary-soft, #e6f6f3);
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+
+.alias-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-primary-dark, #006955);
+  font-family: monospace;
+}
+
+.btn-copiar {
+  background: var(--color-primary, #008f7a);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.btn-copiar:hover {
+  background: var(--color-primary-dark, #006955);
+}
+
+/* Instrucciones */
+.instrucciones {
+  background: #fff9e6;
+  padding: 16px;
+  border-radius: 10px;
+  border-left: 4px solid #f0ad4e;
+}
+
+.instrucciones p {
+  margin: 6px 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Comprobante */
+.comprobante-texto {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.comprobante-upload {
+  margin-bottom: 16px;
+}
+
+.comprobante-input {
+  display: none;
+}
+
+.comprobante-label {
+  display: inline-block;
+  padding: 14px 24px;
+  background: var(--color-primary-soft, #e6f6f3);
+  color: var(--color-primary-dark, #006955);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.comprobante-label:hover {
+  background: #d0ebe6;
+}
+
+.btn-enviar-comprobante {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  padding: 14px 24px;
+  background: var(--color-primary, #008f7a);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 16px;
+}
+
+.btn-enviar-comprobante:hover {
+  background: var(--color-primary-dark, #006955);
+}
+
+.btn-enviar-comprobante:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.comprobante-mensaje {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.comprobante-mensaje.success {
+  background: #d4edda;
+  color: #155724;
+}
+
+.comprobante-mensaje.error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Loading y Error */
+.cliente-pagar-loading,
+.cliente-pagar-error {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 16px;
+}
+
+.btn-volver-error {
+  margin-top: 16px;
+  padding: 12px 24px;
+  background: var(--color-primary, #008f7a);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Botón volver */
+.btn-volver {
+  background: none;
+  border: none;
+  color: var(--color-primary, #008f7a);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.btn-volver:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cliente-pagar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cliente-pagar-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .qr-image {
+    max-width: 180px;
+  }
+}

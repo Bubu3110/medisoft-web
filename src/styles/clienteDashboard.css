@@ -1,13 +1,30 @@
-/* src/styles/clienteDashboard.css */
+/* ===========================================================
+   CLIENTE DASHBOARD - Estilos del panel principal del cliente
+   -----------------------------------------------------------
+   Este archivo contiene todos los estilos para el dashboard
+   del cliente (obras sociales y prepagas).
+   
+   Secciones:
+    - Hero: Logo + bienvenida + resumen de cuenta
+    - Acciones: Tarjetas para navegar a cada módulo
+    - Logout: Botón para cerrar sesión
+   
+   Autor: Micaela Bugueyro
+   =========================================================== */
 
-/* Fondo general */
+/* =============================================================
+   FONDO GENERAL
+   ============================================================= */
 .cliente-dashboard-page {
-  min-height: calc(100vh - 80px); /* resto del header */
+  min-height: calc(100vh - 80px); /* Resto la altura del header */
   background: #f5fcfb;
   padding: 40px 0 60px;
 }
 
-/* Sección superior: texto + resumen */
+/* =============================================================
+   SECCIÓN HERO
+   Contiene el logo, texto de bienvenida y resumen de cuenta
+   ============================================================= */
 .cliente-dashboard-hero {
   max-width: 1120px;
   margin: 0 auto 40px;
@@ -21,14 +38,16 @@
   align-items: center;
 }
 
-/* Columna izquierda */
+/* -------------------------------------------------------------
+   Columna izquierda: Logo + títulos
+   ------------------------------------------------------------- */
 .cliente-dashboard-left {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-/* Logo redondo tipo app */
+/* Logo redondo estilo app */
 .cliente-dashboard-logo-circle {
   width: 140px;
   height: 140px;
@@ -63,7 +82,7 @@
   font-size: 0.98rem;
 }
 
-/* Lista de puntos */
+/* Lista de puntos destacados */
 .cliente-dashboard-highlights {
   margin: 12px 0 0;
   padding-left: 18px;
@@ -72,7 +91,9 @@
   line-height: 1.6;
 }
 
-/* Columna derecha: tarjeta de resumen */
+/* -------------------------------------------------------------
+   Columna derecha: Tarjeta de resumen de cuenta
+   ------------------------------------------------------------- */
 .cliente-dashboard-right {
   display: flex;
   justify-content: center;
@@ -93,7 +114,10 @@
   color: #005f5a;
 }
 
-/* KPIs */
+/* =============================================================
+   KPIs (Indicadores clave)
+   Muestran facturas pendientes, vencidas, etc.
+   ============================================================= */
 .cliente-dashboard-kpis {
   display: flex;
   flex-direction: column;
@@ -122,11 +146,13 @@
   border-radius: 999px;
 }
 
+/* Estado de alerta (amarillo) */
 .kpi-warning {
   background: #fff4d6;
   color: #9b6a00;
 }
 
+/* Estado de peligro (rojo) */
 .kpi-danger {
   background: #ffe0e0;
   color: #a60000;
@@ -138,7 +164,10 @@
   margin: 0;
 }
 
-/* Sección de acciones */
+/* =============================================================
+   SECCIÓN DE ACCIONES
+   Tarjetas para navegar a cada módulo del portal
+   ============================================================= */
 .cliente-dashboard-actions {
   max-width: 1120px;
   margin: 0 auto;
@@ -151,14 +180,23 @@
   margin: 0 0 16px;
 }
 
-/* Grid de tarjetas */
+.cliente-dashboard-actions-subtitle {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: #5b6b72;
+}
+
+/* Grid de tarjetas (3 columnas en desktop) */
 .cliente-dashboard-actions-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
-/* Tarjetas-botón */
+/* =============================================================
+   TARJETAS DE ACCIÓN
+   Cada tarjeta lleva a un módulo diferente
+   ============================================================= */
 .cliente-dashboard-action-card {
   border: none;
   text-align: left;
@@ -167,22 +205,6 @@
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
   font-family: inherit;
-}
-
-/* Variantes por módulo */
-.cliente-dashboard-action-card.facturas {
-  background: #ffffff;
-  box-shadow: 0 12px 30px rgba(0, 118, 106, 0.08);
-}
-
-.cliente-dashboard-action-card.pagos {
-  background: #f6fbff;
-  box-shadow: 0 12px 30px rgba(0, 118, 173, 0.12);
-}
-
-.cliente-dashboard-action-card.incidentes {
-  background: #fffaf4;
-  box-shadow: 0 12px 30px rgba(222, 140, 62, 0.12);
 }
 
 .cliente-dashboard-action-card h3 {
@@ -198,13 +220,114 @@
   line-height: 1.5;
 }
 
-/* Hover */
+/* Hover en las tarjetas */
 .cliente-dashboard-action-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 16px 40px rgba(0, 118, 106, 0.18);
 }
 
-/* Responsivo */
+/* Iconito redondo arriba del título */
+.action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+  font-size: 1.1rem;
+}
+
+/* -------------------------------------------------------------
+   Variantes de color por módulo
+   Cada tarjeta tiene un color de fondo diferente
+   ------------------------------------------------------------- */
+
+/* Facturas - Verde */
+.cliente-dashboard-action-card.facturas {
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 118, 106, 0.08);
+}
+
+/* Pagos - Azul */
+.cliente-dashboard-action-card.pagos {
+  background: #f6fbff;
+  box-shadow: 0 12px 30px rgba(0, 118, 173, 0.12);
+}
+
+/* Incidentes - Naranja */
+.cliente-dashboard-action-card.incidentes {
+  background: #fffaf4;
+  box-shadow: 0 12px 30px rgba(222, 140, 62, 0.12);
+}
+
+/* Perfil - Verde claro */
+.cliente-dashboard-action-card.perfil {
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 118, 106, 0.08);
+}
+
+/* Chatbot - Violeta */
+.cliente-dashboard-action-card.chatbot {
+  background: #f7f5ff;
+  box-shadow: 0 12px 30px rgba(104, 116, 232, 0.12);
+}
+
+/* Ayuda - Amarillo */
+.cliente-dashboard-action-card.ayuda {
+  background: #fffdf4;
+  box-shadow: 0 12px 30px rgba(222, 173, 62, 0.12);
+}
+
+/* =============================================================
+   SECCIÓN CERRAR SESIÓN
+   Bloque al final para que el cliente pueda desloguearse
+   ============================================================= */
+.cliente-dashboard-logout {
+  max-width: 1120px;
+  margin: 32px auto 0;
+  padding: 0 16px;
+}
+
+.cliente-dashboard-logout-card {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 118, 106, 0.12);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.04);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cliente-dashboard-logout-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #42525a;
+}
+
+.cliente-dashboard-logout-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 18px;
+  background: #008f7a;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cliente-dashboard-logout-btn:hover {
+  background: #006955;
+}
+
+/* =============================================================
+   RESPONSIVE
+   Adapto el layout para pantallas más chicas
+   ============================================================= */
+
+/* Tablets */
 @media (max-width: 900px) {
   .cliente-dashboard-hero {
     grid-template-columns: 1fr;
@@ -216,8 +339,16 @@
   }
 }
 
+/* Mobile */
 @media (max-width: 780px) {
+  /* Tarjetas en una sola columna */
   .cliente-dashboard-actions-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Logout en columna */
+  .cliente-dashboard-logout-card {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

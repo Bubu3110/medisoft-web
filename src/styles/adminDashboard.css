@@ -1,0 +1,771 @@
+/* ===========================================================
+   ADMIN DASHBOARD - Estilos del panel administrativo
+   
+   Este archivo contiene todos los estilos del panel admin:
+   - Dashboard principal con estadísticas
+   - Tarjetas de acciones rápidas
+   - Tablas de datos (facturas, incidentes, pagos)
+   - Filtros y botones
+   - Modales para crear/editar/ver detalles
+   - Formularios dentro de modales
+   
+   Autor: Micaela Bugueyro
+   =========================================================== */
+
+/* ===========================================================
+   CONTENEDOR PRINCIPAL DE LA PÁGINA ADMIN
+   =========================================================== */
+
+.admin-dashboard-page {
+  min-height: calc(100vh - 80px);   /* Altura completa menos el header */
+  background: #f5fbfa;               /* Fondo verde agua muy suave */
+  padding: 30px 24px 60px;           /* Espaciado interno */
+}
+
+/* ===========================================================
+   HEADER DEL DASHBOARD
+   =========================================================== */
+
+.admin-dashboard-header {
+  max-width: 1120px;
+  margin: 0 auto 30px;
+}
+
+/* Header con botón a la derecha (ej: "+ Nueva Factura") */
+.admin-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.admin-dashboard-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #005f5a;                    /* Verde oscuro corporativo */
+  margin: 0 0 8px;
+}
+
+.admin-dashboard-subtitle {
+  font-size: 1rem;
+  color: #64748b;                    /* Gris para texto secundario */
+  margin: 0;
+}
+
+/* ===========================================================
+   TARJETAS DE ESTADÍSTICAS
+   Muestran números importantes (total empresas, facturas, etc.)
+   =========================================================== */
+
+.admin-stats-grid {
+  max-width: 1120px;
+  margin: 0 auto 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.admin-stat-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 4px 16px rgba(0, 118, 106, 0.08);
+}
+
+.admin-stat-icon {
+  font-size: 2.5rem;
+  width: 70px;
+  height: 70px;
+  background: #e6f6f3;               /* Verde agua suave */
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #005f5a;
+}
+
+.admin-stat-label {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+/* Variantes de colores para las stat cards */
+.stat-danger .admin-stat-icon {
+  background: #fee2e2;               /* Rojo suave para alertas */
+}
+
+.stat-warning .admin-stat-icon {
+  background: #fef3c7;               /* Amarillo suave para pendientes */
+}
+
+.stat-success .admin-stat-icon {
+  background: #d1fae5;               /* Verde suave para éxitos */
+}
+
+/* ===========================================================
+   SECCIÓN DE ACCIONES RÁPIDAS (BOTONES DEL DASHBOARD)
+   =========================================================== */
+
+.admin-actions-section {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.admin-section-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #005f5a;
+  margin: 0 0 20px;
+}
+
+.admin-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Tarjeta de acción (botón grande) */
+.admin-action-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 28px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 118, 106, 0.08);
+  transition: all 0.2s ease;
+}
+
+.admin-action-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 118, 106, 0.15);
+}
+
+.admin-action-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.admin-action-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #005f5a;
+  margin: 0 0 8px;
+}
+
+.admin-action-card p {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Variante destacada (con gradiente verde) */
+.admin-action-highlight {
+  background: linear-gradient(135deg, #008f7a, #006955);
+}
+
+.admin-action-highlight h3,
+.admin-action-highlight p {
+  color: #ffffff;
+}
+
+/* Variante logout (fondo rojo suave) */
+.admin-action-logout {
+  background: #fef2f2;
+}
+
+.admin-action-logout h3 {
+  color: #dc2626;
+}
+
+.admin-action-logout:hover {
+  background: #fee2e2;
+}
+
+/* ===========================================================
+   BOTONES GENERALES
+   =========================================================== */
+
+/* Botón principal verde */
+.admin-btn-primary {
+  background: linear-gradient(135deg, #008f7a, #006955);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 143, 122, 0.3);
+}
+
+/* Botón secundario (borde verde) */
+.admin-btn-secondary {
+  background: #fff;
+  color: #005f5a;
+  border: 2px solid #005f5a;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-btn-secondary:hover {
+  background: #005f5a;
+  color: #fff;
+}
+
+/* Botón pequeño para tablas */
+.admin-btn-small {
+  background: #e6f6f3;
+  color: #005f5a;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-right: 6px;
+  transition: all 0.2s ease;
+}
+
+.admin-btn-small:hover {
+  background: #005f5a;
+  color: #fff;
+}
+
+/* ===========================================================
+   FILTROS (BOTONES PARA FILTRAR TABLAS)
+   =========================================================== */
+
+.admin-filters {
+  max-width: 1120px;
+  margin: 0 auto 24px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-filter-btn {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-filter-btn:hover {
+  border-color: #008f7a;
+  color: #008f7a;
+}
+
+/* Filtro activo */
+.admin-filter-btn.active {
+  background: #008f7a;
+  color: #fff;
+  border-color: #008f7a;
+}
+
+/* ===========================================================
+   TABLAS DE DATOS
+   =========================================================== */
+
+.admin-table-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 118, 106, 0.08);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.admin-table th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: #005f5a;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.admin-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* ===========================================================
+   BADGES DE ESTADO
+   Pequeñas etiquetas de colores para mostrar estados
+   =========================================================== */
+
+.estado-badge {
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Estado: Pagada / Cerrado / Aprobado (verde) */
+.estado-pagada {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+/* Estado: Pendiente / En proceso (amarillo) */
+.estado-pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Estado: Vencida / Abierto / Rechazado (rojo) */
+.estado-vencida {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Estado: Anulada (gris) */
+.estado-anulada {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+/* ===========================================================
+   LOADING Y MENSAJES VACÍOS
+   =========================================================== */
+
+.admin-loading {
+  padding: 60px;
+  text-align: center;
+  color: #64748b;
+  font-size: 1rem;
+}
+
+/* ===========================================================
+   BOTÓN VOLVER
+   =========================================================== */
+
+.admin-back-section {
+  max-width: 1120px;
+  margin: 30px auto 0;
+}
+
+/* ===========================================================
+   TEXTO MUTED (GRIS SUAVE)
+   =========================================================== */
+
+.text-muted {
+  color: #94a3b8;
+}
+
+/* ===========================================================
+   MODAL - Ventanas emergentes
+   =========================================================== */
+
+/* Fondo oscuro semitransparente detrás del modal */
+.admin-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+/* Contenedor del modal */
+.admin-modal {
+  background: #fff;
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Modal más grande para detalles */
+.admin-modal-large {
+  max-width: 700px;
+}
+
+/* Encabezado del modal con título y badge */
+.admin-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-modal-header h2 {
+  margin: 0;
+  color: #005f5a;
+  font-size: 1.4rem;
+}
+
+/* Subtítulo del modal */
+.admin-modal-subtitle {
+  color: #64748b;
+  margin: 0 0 15px;
+}
+
+/* Información del cliente en el modal */
+.admin-modal-info {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.admin-modal-info p {
+  margin: 5px 0;
+  font-size: 0.95rem;
+}
+
+/* Detalles del incidente/factura */
+.admin-modal-detail h3 {
+  color: #005f5a;
+  margin: 0 0 10px;
+}
+
+.admin-modal-detail p {
+  margin: 8px 0;
+}
+
+/* Descripción con fondo */
+.admin-modal-description {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.admin-modal-description p {
+  margin: 10px 0 0;
+  white-space: pre-wrap;            /* Respeta saltos de línea */
+  line-height: 1.6;
+}
+
+/* Sección de adjunto (foto del incidente) */
+.admin-modal-adjunto {
+  margin: 20px 0;
+  padding: 15px;
+  background: #e6f6f3;
+  border-radius: 12px;
+}
+
+/* Preview de la imagen adjunta */
+.admin-adjunto-preview {
+  margin: 10px 0;
+}
+
+.admin-adjunto-preview img {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Acciones del modal (cambiar estado, etc.) */
+.admin-modal-actions {
+  margin: 20px 0;
+  padding-top: 15px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Botones de cambio de estado */
+.admin-estado-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.admin-btn-estado {
+  padding: 10px 16px;
+  border-radius: 50px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-btn-estado.abierto {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.admin-btn-estado.abierto:hover {
+  background: #fecaca;
+}
+
+.admin-btn-estado.en-proceso {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.admin-btn-estado.en-proceso:hover {
+  background: #fde68a;
+}
+
+.admin-btn-estado.cerrado {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.admin-btn-estado.cerrado:hover {
+  background: #a7f3d0;
+}
+
+/* Botones del modal (Cancelar, Guardar, etc.) */
+.admin-modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* ===========================================================
+   FORMULARIOS DENTRO DE MODALES
+   =========================================================== */
+
+.admin-form-group {
+  margin-bottom: 18px;
+}
+
+.admin-form-group label {
+  display: block;
+  font-weight: 600;
+  color: #005f5a;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.admin-form-group input,
+.admin-form-group select,
+.admin-form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+.admin-form-group input:focus,
+.admin-form-group select:focus,
+.admin-form-group textarea:focus {
+  outline: none;
+  border-color: #008f7a;
+  box-shadow: 0 0 0 3px rgba(0, 143, 122, 0.1);
+}
+
+.admin-form-group small {
+  display: block;
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+/* Texto de advertencia (ej: mora por pago tardío) */
+.admin-warning-text {
+  color: #dc2626 !important;
+  font-weight: 600;
+}
+
+/* ===========================================================
+   RESPONSIVE - Ajustes para pantallas chicas
+   =========================================================== */
+
+@media (max-width: 768px) {
+  .admin-dashboard-title {
+    font-size: 1.6rem;
+  }
+
+  .admin-stats-grid,
+  .admin-actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-table-container {
+    overflow-x: auto;
+  }
+
+  .admin-table {
+    min-width: 700px;
+  }
+
+  .admin-modal {
+    padding: 20px;
+    margin: 10px;
+  }
+
+  .admin-modal-buttons {
+    flex-direction: column;
+  }
+
+  .admin-modal-buttons button {
+    width: 100%;
+  }
+}
+
+/* ===========================================================
+   AUDITORÍA - Estilos específicos
+   =========================================================== */
+
+/* Contenedor de filtros */
+.admin-filtros-container {
+  max-width: 1120px;
+  margin: 0 auto 24px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0, 118, 106, 0.08);
+}
+
+.admin-filtros-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.admin-filtro-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+}
+
+.admin-filtro-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #005f5a;
+}
+
+.admin-filtro-group input,
+.admin-filtro-group select {
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.admin-filtro-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* Badges de acción */
+.accion-badge {
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.accion-login {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.accion-crear {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.accion-editar {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.accion-eliminar {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.accion-otro {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+/* Preview de JSON */
+.admin-json-preview {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  overflow-x: auto;
+  margin-top: 10px;
+  font-family: 'Consolas', 'Monaco', monospace;
+}
+
+/* Responsive filtros */
+@media (max-width: 768px) {
+  .admin-filtros-form {
+    flex-direction: column;
+  }
+
+  .admin-filtro-group {
+    width: 100%;
+  }
+
+  .admin-filtro-buttons {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .admin-filtro-buttons button {
+    flex: 1;
+  }
+}

@@ -1,0 +1,352 @@
+/* ===========================================================
+   ARCHIVO: clienteFacturas.css
+   -----------------------------------------------------------
+   Estilos para la página de facturas del cliente.
+   Mantiene la paleta de colores de Medisoft.
+   
+   Autor: Micaela Bugueyro
+   =========================================================== */
+
+/* ===========================================================
+   PÁGINA PRINCIPAL
+   =========================================================== */
+.cliente-facturas-page {
+  min-height: calc(100vh - 80px);
+  background: #f5fbfa;
+  padding: 30px 24px 60px;
+}
+
+/* ===========================================================
+   HEADER DE LA PÁGINA
+   =========================================================== */
+.cliente-facturas-header {
+  max-width: 1120px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.btn-volver {
+  background: #ffffff;
+  border: 1px solid #cde7e4;
+  border-radius: 12px;
+  padding: 10px 18px;
+  color: #006955;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-volver:hover {
+  background: #e6f6f3;
+  border-color: #008f7a;
+}
+
+.cliente-facturas-title-wrap {
+  flex: 1;
+}
+
+.cliente-facturas-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #005f5a;
+  margin: 0 0 6px;
+}
+
+.cliente-facturas-subtitle {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ===========================================================
+   FILTROS
+   =========================================================== */
+.cliente-facturas-filtros {
+  max-width: 1120px;
+  margin: 0 auto 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filtro-btn {
+  padding: 10px 20px;
+  border: 1px solid #cde7e4;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #355a57;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filtro-btn:hover {
+  background: #e6f6f3;
+  border-color: #008f7a;
+}
+
+.filtro-btn.activo {
+  background: linear-gradient(135deg, #008f7a, #006955);
+  color: #ffffff;
+  border-color: #008f7a;
+}
+
+/* ===========================================================
+   CONTENIDO
+   =========================================================== */
+.cliente-facturas-content {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Estado de carga */
+.cliente-facturas-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: #64748b;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e6f6f3;
+  border-top-color: #008f7a;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error */
+.cliente-facturas-error {
+  text-align: center;
+  padding: 40px 20px;
+  background: #fff5f5;
+  border-radius: 16px;
+  border: 1px solid #ffcdd2;
+}
+
+.cliente-facturas-error p {
+  color: #c62828;
+  margin: 0 0 16px;
+}
+
+.btn-reintentar {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 999px;
+  background: #008f7a;
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-reintentar:hover {
+  background: #006955;
+}
+
+/* Lista vacía */
+.cliente-facturas-empty {
+  text-align: center;
+  padding: 60px 20px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 118, 106, 0.08);
+}
+
+.cliente-facturas-empty p {
+  font-size: 1.1rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ===========================================================
+   LISTA DE FACTURAS
+   =========================================================== */
+.cliente-facturas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ===========================================================
+   CARD DE FACTURA
+   =========================================================== */
+.factura-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 20px rgba(0, 118, 106, 0.08);
+  transition: all 0.2s ease;
+}
+
+.factura-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 118, 106, 0.12);
+}
+
+/* Header de la card */
+.factura-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e6f6f3;
+}
+
+.factura-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.factura-numero {
+  font-weight: 600;
+  color: #005f5a;
+  font-size: 1rem;
+}
+
+.factura-estado {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.estado-pagada {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.estado-pendiente {
+  background: #fff8e1;
+  color: #f57f17;
+}
+
+.estado-vencida {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.estado-default {
+  background: #f5f5f5;
+  color: #757575;
+}
+
+.factura-monto {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #005f5a;
+}
+
+/* Body de la card */
+.factura-card-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.factura-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.factura-label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.factura-valor {
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+/* Acciones */
+.factura-card-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-factura {
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-descargar {
+  background: #f5fbfa;
+  border: 1px solid #cde7e4;
+  color: #006955;
+}
+
+.btn-descargar:hover {
+  background: #e6f6f3;
+  border-color: #008f7a;
+}
+
+.btn-pagar {
+  background: linear-gradient(135deg, #008f7a, #006955);
+  border: none;
+  color: #ffffff;
+}
+
+.btn-pagar:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 143, 122, 0.3);
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+@media (max-width: 768px) {
+  .cliente-facturas-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn-volver {
+    align-self: flex-start;
+  }
+
+  .factura-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .factura-monto {
+    font-size: 1.2rem;
+  }
+
+  .factura-card-actions {
+    flex-direction: column;
+  }
+
+  .btn-factura {
+    width: 100%;
+    justify-content: center;
+  }
+}
