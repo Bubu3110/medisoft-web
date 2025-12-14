@@ -10,33 +10,36 @@ import React, { useState, useEffect } from "react";
 import Header from "../components/Header";
 import "../styles/landing.css";
 
+// Obtengo la base URL para las imágenes (funciona en dev y en producción)
+const BASE_URL = import.meta.env.BASE_URL || "/";
+
 export default function LandingPage() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   // Imágenes del carrusel con mensajes de venta
   const slides = [
     {
-      image: "/img/carousel/img1.png",
+      image: `${BASE_URL}img/carousel/img1.png`,
       title: "Controla toda tu operación",
       subtitle: "Dashboard con métricas en tiempo real para tomar mejores decisiones"
     },
     {
-      image: "/img/carousel/img2.png",
+      image: `${BASE_URL}img/carousel/img2.png`,
       title: "App móvil para tus afiliados",
       subtitle: "Tus afiliados acceden a su información desde cualquier lugar"
     },
     {
-      image: "/img/carousel/img3.png",
+      image: `${BASE_URL}img/carousel/img3.png`,
       title: "Tecnología de última generación",
       subtitle: "Infraestructura segura y escalable para tu crecimiento"
     },
     {
-      image: "/img/carousel/img4.png",
+      image: `${BASE_URL}img/carousel/img4.png`,
       title: "Modelo SaaS flexible",
       subtitle: "Sin instalaciones, siempre actualizado, pago mensual"
     },
     {
-      image: "/img/carousel/img5.png",
+      image: `${BASE_URL}img/carousel/img5.png`,
       title: "Soporte técnico dedicado",
       subtitle: "Equipo local que te acompaña en cada paso"
     }

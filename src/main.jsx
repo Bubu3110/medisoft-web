@@ -19,8 +19,10 @@ import { AuthProvider } from "./context/AuthContext.jsx";
 // Renderizo la app dentro del div #root que tengo en index.html
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    {/* Habilito React Router para navegación SPA */}
-    <BrowserRouter>
+    {/* Habilito React Router para navegación SPA 
+        basename="/web" es necesario porque la app está en medisoft.com.ar/web/
+    */}
+    <BrowserRouter basename="/web">
 
       {/* Envolví toda la aplicación dentro de AuthProvider para:
           - compartir estado de autenticación

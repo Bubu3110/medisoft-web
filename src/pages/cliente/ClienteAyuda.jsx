@@ -21,6 +21,9 @@ import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header";
 import "../../styles/clienteAyuda.css";
 
+// Obtengo la base URL para las imágenes (funciona en dev y en producción)
+const BASE_URL = import.meta.env.BASE_URL || "/";
+
 // ===========================================================
 // DATOS DEL CARRUSEL
 // Las imágenes están en public/img
@@ -28,19 +31,19 @@ import "../../styles/clienteAyuda.css";
 const CARRUSEL_IMAGES = [
   {
     id: 1,
-    src: "/img/carrusel1.png",
+    src: `${BASE_URL}img/carrusel1.png`,
     titulo: "Tecnología de vanguardia",
     descripcion: "Soluciones digitales para tu empresa",
   },
   {
     id: 2,
-    src: "/img/carrusel2.png",
+    src: `${BASE_URL}img/carrusel2.png`,
     titulo: "Atención personalizada",
     descripcion: "Nuestro equipo está para ayudarte",
   },
   {
     id: 3,
-    src: "/img/carrusel3.png",
+    src: `${BASE_URL}img/carrusel3.png`,
     titulo: "Equipo profesional",
     descripcion: "Expertos comprometidos con tu éxito",
   },
